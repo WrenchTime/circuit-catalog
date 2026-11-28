@@ -9,7 +9,7 @@
 import { appendFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { parseArgs } from "node:util";
-import { type Shape, assign, shapeOf } from "./country.ts";
+import { assign, usableShapes } from "./country.ts";
 import { USER_AGENT, type RegionEntry, extractName, filterExtract, mergeRegions, plan } from "./geofabrik.ts";
 import { type BoundarySource, boundarySources, emptyData, readOPL, toElements } from "./opl.ts";
 import { type CountryEntry, countriesText, countryFiles, hash, indexText, sortKeys } from "./output.ts";
@@ -112,17 +112,20 @@ async function build(args: { countries?: string; "from-cache": boolean; out?: st
   if (fallback) {
     byCountry = new Map(codes.map((c) => [c, buildVenues(parseRegion({ elements: fallback!.get(c)! }), c)]));
   } else {
-    const shapes: Shape[] = sources.map(shapeOf);
-    for (const s of shapes) {
-      const src = sources.find((x) => x.code === s.code)!;
-      log(`Boundary ${s.code}: relation ${src.relation}, admin_level ${s.adminLevel}, ${src.segments.length} ways (${src.missingWays} missing), ${s.rings.length} rings, ${s.bridged} gaps bridged${s.bridged ? ` (longest ${(s.maxGapM / 1000).toFixed(1)} km)` : ""}.`);
+    const shapes = usableShapes(sources, codes);
+    for (const src of sources) {
+      const s = shapes.find((x) => x.code === src.code);
+      const how = s ? `${s.rings.length} rings, ${s.bridged} gaps bridged${s.bridged ? ` (longest ${(s.maxGapM / 1000).toFixed(1)} km)` : ""}` : "partial, not used";
+      log(`Boundary ${src.code}: relation ${src.relation}, admin_level ${src.adminLevel}, ${src.segments.length} ways (${src.missingWays} missing), ${how}.`);
     }
     const venues = buildVenues(region, "");
     byCountry = assign(venues, shapes);
     const parts = [...byCountry.entries()].map(([c, v]) => `${c ?? "none"} ${v.length}`).sort();
     note(`Venues: ${venues.length} built; by boundary: ${parts.join(", ")}.`);
     const none = byCountry.get(null) ?? [];
-    if (none.length) log(`  in no boundary: ${none.map((v) => `${v.id} (${v.center[0] / 1e6}, ${v.center[1] / 1e6})`).join(", ")}`);
+    // Mostly the neighbours' strip the extract includes, whose boundaries are partial.
+    const shown = none.slice(0, 30).map((v) => `${v.id} (${v.center[0] / 1e6}, ${v.center[1] / 1e6})`);
+    if (none.length) log(`  in no usable boundary: ${shown.join(", ")}${none.length > 30 ? `, and ${none.length - 30} more` : ""}`);
     for (const c of codes) if (!shapes.some((s) => s.code === c && s.rings.length > 0)) byCountry.delete(c), note(`${c}: no boundary in the data.`);
   }
 

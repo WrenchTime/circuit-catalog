@@ -116,18 +116,36 @@ export function contains(shape: Shape, p: LatLon): boolean {
   return inside;
 }
 
+/** Higher is preferred: a complete outline, then the higher admin_level, then the lower code. */
+function rank(a: Shape, b: Shape): number {
+  if ((a.bridged === 0) !== (b.bridged === 0)) return a.bridged === 0 ? 1 : -1;
+  if (a.adminLevel !== b.adminLevel) return a.adminLevel - b.adminLevel;
+  return a.code < b.code ? 1 : a.code > b.code ? -1 : 0;
+}
+
 /**
- * The country holding a point. Should two boundaries both claim it (a
- * territory with its own code drawn inside its country without a hole), the
- * more specific one, with the higher admin_level, wins, then the lower code.
+ * The country holding a point. Should two boundaries both claim it, a
+ * complete outline beats one closed across a gap (whose straight line may cut
+ * into a neighbour), then the more specific one wins: a territory with its own
+ * code drawn inside its country without a hole has the higher admin_level.
  */
 export function countryAt(shapes: Shape[], p: LatLon): string | undefined {
   let best: Shape | undefined;
-  for (const s of shapes) {
-    if (!contains(s, p)) continue;
-    if (!best || s.adminLevel > best.adminLevel || (s.adminLevel === best.adminLevel && s.code < best.code)) best = s;
-  }
+  for (const s of shapes) if (contains(s, p) && (!best || rank(s, best) > 0)) best = s;
   return best?.code;
+}
+
+/**
+ * The outlines worth asking. A neighbour's boundary is usually only partly in
+ * an extract, and closing it across the gap would draw a straight line through
+ * the job's own country, so other countries count only when complete; the
+ * job's countries count anyway, as they have to be built.
+ */
+export function usableShapes(sources: BoundarySource[], codes: string[]): Shape[] {
+  return sources
+    .filter((s) => codes.includes(s.code) || s.missingWays === 0)
+    .map(shapeOf)
+    .filter((s) => codes.includes(s.code) || s.bridged === 0);
 }
 
 /** Venues by the country of their centre; `null` collects those in no boundary. */

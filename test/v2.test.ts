@@ -3,7 +3,7 @@
 
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { assign, contains, countryAt, shapeOf } from "../src/country.ts";
+import { assign, contains, countryAt, shapeOf, usableShapes } from "../src/country.ts";
 import { mergeRegions, plan } from "../src/geofabrik.ts";
 import { boundarySources, parseOPL, toElements, unescape } from "../src/opl.ts";
 import { countriesText, countryFiles, indexText } from "../src/output.ts";
@@ -138,6 +138,19 @@ test("a boundary cut by the extract is closed across the gap", () => {
   assert.equal(two.rings.length, 1);
   assert.equal(two.bridged, 2);
   assert.ok(contains(two, [0.5, 0.5]));
+});
+
+test("a neighbour's partial boundary never claims the job's venues", () => {
+  // FF is only partly in the extract: closed across its gap, the straight
+  // line from (10,2) back to (0,2) would cut a strip off AA.
+  const aa = { code: "AA", adminLevel: 2, relation: 1, missingWays: 0, segments: [square(0, 0, 10)] };
+  const ff = { code: "FF", adminLevel: 2, relation: 2, missingWays: 3, segments: [[[0, 2], [5, -5], [10, 2]] as LatLon[]] };
+  assert.ok(contains(shapeOf(ff), [5, 1]));
+  assert.deepEqual(usableShapes([aa, ff], ["AA"]).map((s) => s.code), ["AA"]);
+  // Built together, the complete outline wins over the bridged one.
+  const both = usableShapes([aa, ff], ["AA", "FF"]);
+  assert.equal(both.length, 2);
+  assert.equal(countryAt(both, [5, 1]), "AA");
 });
 
 const venue = (id: string, lat: number, lon: number, name: string | null = "V"): Venue => ({
