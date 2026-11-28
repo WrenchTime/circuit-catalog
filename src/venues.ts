@@ -14,8 +14,13 @@ import {
 } from "./geo.ts";
 import { START_FINISH_VALUES } from "./overpass.ts";
 
-/** Ways closer than this are one venue (motocross tracks are often drawn in loose pieces). */
-export const GROUP_DISTANCE_M = 75;
+/**
+ * Ways closer than this are one venue. Measured on Italy: the pieces of one
+ * facility (a proving ground's rings, a motocross track drawn in loose bits,
+ * a kart track beside its circuit) sit 75 to 130 m apart, while separate
+ * facilities were all further than 300 m.
+ */
+export const GROUP_DISTANCE_M = 150;
 /** An unnamed venue shorter than this is a fragment, not a track. */
 export const MIN_UNNAMED_LENGTH_M = 250;
 /** Douglas-Peucker tolerance for stored ways. */
@@ -88,9 +93,18 @@ const SPORT_KIND: Record<string, Kind> = {
   karting: "karting",
   motocross: "motocross",
   speedway: "other",
+  enduro: "motocross",
+  supermoto: "motocross",
+  autocross: "motor",
+  rallycross: "motor",
+  minibike: "karting",
 };
-/** Radio-controlled model tracks are tagged highway=raceway too; nobody drives them. */
-const MODEL_SPORTS = new Set(["rc_car", "model_aerodrome", "rc_racing", "model"]);
+/**
+ * Radio-controlled model tracks and a few bicycle tracks are tagged
+ * highway=raceway too (seen on taginfo and in the Italy run); nobody drives a
+ * car or bike on them, so a way whose every sport is one of these is skipped.
+ */
+const NOT_DRIVEN = new Set(["rc_car", "model_aerodrome", "rc_racing", "model", "cycling", "mtb", "bmx", "running", "athletics"]);
 
 export function kindOfSport(sport: string | undefined): Kind | undefined {
   if (!sport) return undefined;
@@ -102,7 +116,8 @@ export function kindOfSport(sport: string | undefined): Kind | undefined {
 }
 
 function isModelTrack(tags: Record<string, string>): boolean {
-  return (tags.sport ?? "").split(";").some((s) => MODEL_SPORTS.has(s.trim()));
+  if (!tags.sport) return false;
+  return tags.sport.split(";").every((s) => NOT_DRIVEN.has(s.trim()));
 }
 
 function ringAreaM2(ring: LatLon[]): number {
@@ -285,10 +300,14 @@ export function groupWays(region: Region, distanceM_ = GROUP_DISTANCE_M): {
 
 /** Kind from the venue's name when no `sport` tag says it; matched on whole words. */
 const NAME_HINTS: Array<[RegExp, Kind]> = [
-  [/\b(kart|karting|go-?kart|kartodromo|kartbahn|kartdromo|cart)\b/i, "karting"],
+  [/\b(kart|karting|go-?kart|kartodromo|kartbahn|kartdromo|cart|minimoto|minimotodromo)\b/i, "karting"],
   [/\b(motocross|moto-?cross|mx|enduro|supercross|crossodromo|crosspiste|motocrossstrecke)\b/i, "motocross"],
   [/\b(autodromo|circuit|circuito|raceway|speedway|motorsport|rennstrecke|ring|racetrack|race track|autódromo)\b/i, "motor"],
 ];
+/** Model car tracks whose ways carry no sport tag, recognised by name (seen in the Italy run). */
+const MODEL_NAME = /(automodel|modellism|modelcar|model car|\brc\b|\br\/c\b|minicar)/i;
+/** A way named like this is a pit lane or paddock road even without a raceway tag (Pergusa's "Corsia Box"). */
+const PIT_WORDS = /\b(box|boxes|pit|pits|pitlane|paddock|boxengasse|boxenstrasse|stand|service)\b/i;
 const UNPAVED = new Set(["dirt", "ground", "unpaved", "gravel", "sand", "grass", "earth", "mud", "compacted", "fine_gravel"]);
 
 export function encodePoints(points: LatLon[]): number[] {
@@ -352,12 +371,20 @@ export function buildVenues(region: Region, country: string): Venue[] {
       .filter((c) => c.wayIds.some((id) => memberIds.has(id)))
       .sort((a, b) => a.id - b.id)[0];
 
+    // Way names are often a corner or the pit lane, so a name that reads like
+    // a facility ("Autodromo ...", "... Karting") beats a longer plain one,
+    // and ways tagged as pit lanes or service roads never name the venue.
     const wayNames = new Map<string, number>();
+    const facilityNames = new Map<string, number>();
     ways.forEach((w, i) => {
-      if (w.tags.name) wayNames.set(w.tags.name, (wayNames.get(w.tags.name) ?? 0) + lengths[i]);
+      const n = w.tags.name;
+      if (!n || w.tags.raceway || PIT_WORDS.test(n)) return;
+      wayNames.set(n, (wayNames.get(n) ?? 0) + lengths[i]);
+      if (NAME_HINTS.some(([re]) => re.test(n))) facilityNames.set(n, (facilityNames.get(n) ?? 0) + lengths[i]);
     });
-    const name = area?.name ?? circuit?.name ?? majority(wayNames) ?? null;
+    const name = area?.name ?? circuit?.name ?? majority(facilityNames) ?? majority(wayNames) ?? null;
     if (!name && total < MIN_UNNAMED_LENGTH_M) continue;
+    if (name && MODEL_NAME.test(name)) continue;
 
     const kindWeight = new Map<Kind, number>();
     ways.forEach((w, i) => {

@@ -37,7 +37,7 @@ test("rings are assembled from split outer ways", () => {
 test("ways sharing a node or lying close are one venue, far ones are not", () => {
   const w1 = way(10, line(45, 9, 10), {}, [1, 2, 3, 4, 5, 6, 7, 8, 9, 100]);
   const w2 = way(20, line(45 + 0.001, 9, 10), {}, [100, 21, 22, 23, 24, 25, 26, 27, 28, 29]); // shares node 100
-  const w3 = way(30, line(45 + 60 * M, 9, 10)); // 60 m north of w1: close
+  const w3 = way(30, line(45 + 120 * M, 9, 10)); // 120 m north of w1: close
   const w4 = way(40, line(45 + 500 * M, 9, 10)); // 500 m: a separate venue
   const { groups } = groupWays(region([w1, w2, w3, w4]));
   const sets = groups.map((g) => g.sort().join(",")).sort();
@@ -83,10 +83,10 @@ test("point encoding round-trips through microdegrees", () => {
 });
 
 test("tiles are named by their south-west corner", () => {
-  assert.equal(tileName(45.6, 9.3), "44_8");
-  assert.equal(tileName(-33.9, -60.1), "-34_-62");
+  assert.equal(tileName(45.6, 9.3), "45_9");
+  assert.equal(tileName(-33.9, -60.1), "-34_-61");
   assert.equal(tileName(0, 0), "0_0");
-  assert.equal(tileName(-0.1, -0.1), "-2_-2");
+  assert.equal(tileName(-0.1, -0.1), "-1_-1");
 });
 
 test("serialisation is deterministic and one venue per line", () => {
@@ -96,6 +96,6 @@ test("serialisation is deterministic and one venue per line", () => {
   const one = buildFiles(venues);
   const two = buildFiles([...venues].reverse());
   assert.deepEqual(one.files, two.files);
-  assert.deepEqual(Object.keys(one.files).sort(), ["names/0.json", "tiles/40_14.json", "tiles/44_8.json"]);
-  assert.deepEqual((one.index.countries as Record<string, string[]>).IT, ["40_14", "44_8"]);
+  assert.deepEqual(Object.keys(one.files).sort(), ["names/0.json", "tiles/40_15.json", "tiles/45_9.json"]);
+  assert.deepEqual((one.index.countries as Record<string, string[]>).IT, ["40_15", "45_9"]);
 });

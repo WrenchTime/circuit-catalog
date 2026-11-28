@@ -6,7 +6,7 @@ import type { Venue } from "./venues.ts";
 
 export const FORMAT_VERSION = 1;
 /** Tile edge in whole degrees; see README, "Grid". */
-export const TILE_DEG = 2;
+export const TILE_DEG = 1;
 /** A name shard is closed once it passes this size. */
 export const NAME_SHARD_BYTES = 1_000_000;
 
