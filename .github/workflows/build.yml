@@ -1,15 +1,13 @@
 name: Build catalog
 
 on:
-  # The monthly schedule stays off until the extraction source is settled:
-  # the public Overpass servers ask automated jobs to use their own instance.
-  # schedule:
-  #   # Monthly, on the 3rd at 03:17 UTC, away from the top of the hour.
-  #   - cron: "17 3 3 * *"
+  schedule:
+    # Monthly, on the 3rd at 03:17 UTC, away from the top of the hour.
+    - cron: "17 3 3 * *"
   workflow_dispatch:
     inputs:
-      region:
-        description: "ISO 3166-1 codes, comma-separated (empty = every country)"
+      countries:
+        description: "ISO 3166-1 codes, comma-separated (empty = the countries enabled in regions.json)"
         required: false
         default: ""
 
@@ -21,28 +19,92 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  build:
+  plan:
     runs-on: ubuntu-latest
-    timeout-minutes: 350
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: "26"
       - name: Test
         run: npm test
-      - name: Generate
+      - id: plan
+        name: Plan
         env:
-          REGION: ${{ inputs.region }}
+          COUNTRIES: ${{ inputs.countries }}
+        # Countries sharing a Geofabrik extract go in one job, so the extract
+        # is downloaded once.
         run: |
-          if [ -n "$REGION" ]; then
-            node src/cli.ts build --region "$REGION"
-          else
-            node src/cli.ts build
-          fi
-      - name: Commit changes
+          if [ -n "$COUNTRIES" ]; then matrix=$(node src/cli.ts plan --countries "$COUNTRIES"); else matrix=$(node src/cli.ts plan); fi
+          echo "$matrix"
+          echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
+
+  build:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      # Few downloads from Geofabrik at once.
+      max-parallel: 2
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    name: build ${{ matrix.group }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "26"
+      - name: Install osmium
         run: |
-          git add -A index.json tiles names
+          sudo apt-get update -q
+          sudo apt-get install -y -q osmium-tool
+          osmium --version
+      - name: Generate
+        # Writes only the countries that succeeded into dist/; a failed one
+        # fails the job and keeps its published folder.
+        run: node src/cli.ts build --countries "${{ matrix.countries }}" --out dist
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: country-${{ matrix.group }}
+          path: dist/
+          if-no-files-found: ignore
+          retention-days: 7
+      - uses: actions/upload-artifact@v7
+        # The filtered osmium output, to debug the first runs.
+        if: always()
+        with:
+          name: osm-${{ matrix.group }}
+          path: .cache/osm/*.osm.pbf
+          if-no-files-found: ignore
+          retention-days: 7
+
+  publish:
+    needs: [plan, build]
+    if: ${{ !cancelled() && needs.plan.result == 'success' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "26"
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: country-*
+          path: dist
+          merge-multiple: true
+      - name: Rewrite countries.json and commit
+        run: |
+          shopt -s nullglob
+          for dir in dist/??; do
+            code=$(basename "$dir")
+            rm -rf "$code"
+            cp -R "$dir" "$code"
+          done
+          node src/cli.ts index
+          git add -A countries.json [A-Z][A-Z]
           if git diff --cached --quiet; then
             echo "No changes."
             exit 0
@@ -50,4 +112,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Update the catalog from OpenStreetMap"
+          git pull --rebase
           git push
