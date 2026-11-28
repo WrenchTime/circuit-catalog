@@ -1,0 +1,16 @@
+{
+  "name": "circuit-catalog",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Race tracks from OpenStreetMap, grouped into venues and tiled for the WrenchTime app.",
+  "license": "MIT",
+  "type": "module",
+  "engines": { "node": ">=26" },
+  "scripts": {
+    "build": "node src/cli.ts build",
+    "build:region": "node src/cli.ts build --region",
+    "rebuild": "node src/cli.ts build --no-fetch",
+    "countries": "node src/cli.ts countries",
+    "test": "node --test test/*.test.ts"
+  }
+}

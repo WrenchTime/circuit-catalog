@@ -1,0 +1,51 @@
+name: Build catalog
+
+on:
+  schedule:
+    # Monthly, on the 3rd at 03:17 UTC, away from the top of the hour.
+    - cron: "17 3 3 * *"
+  workflow_dispatch:
+    inputs:
+      region:
+        description: "ISO 3166-1 codes, comma-separated (empty = every country)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-catalog
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "26"
+      - name: Test
+        run: npm test
+      - name: Generate
+        env:
+          REGION: ${{ inputs.region }}
+        run: |
+          if [ -n "$REGION" ]; then
+            node src/cli.ts build --region "$REGION"
+          else
+            node src/cli.ts build
+          fi
+      - name: Commit changes
+        run: |
+          git add -A index.json tiles names
+          if git diff --cached --quiet; then
+            echo "No changes."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update the catalog from OpenStreetMap"
+          git push
