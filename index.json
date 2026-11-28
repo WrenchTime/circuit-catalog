@@ -1,7 +1,23 @@
 {
- "attribution": "© OpenStreetMap contributors",
+ "attribution": "Circuit catalog © WrenchTime by MNCS Technologies. Contains data © OpenStreetMap contributors, available under the Open Database License 1.0.",
  "buildDate": "2026-11-28",
  "countries": {
+  "AD": [
+   "42_1"
+  ],
+  "AE": [
+   "23_52",
+   "23_55",
+   "24_54",
+   "24_55",
+   "25_55"
+  ],
+  "AF": [
+   "33_66"
+  ],
+  "AG": [
+   "17_-62"
+  ],
   "IT": [
    "36_14",
    "36_15",
@@ -79,17 +95,56 @@
  "names": [
   {
    "countries": [
+    "AD",
+    "AE",
+    "AF",
+    "AG",
     "IT",
     "MT",
     "SM"
    ],
-   "hash": "a800ac4d6e5951d8",
+   "hash": "b8a83387343e16ee",
    "path": "names/0.json",
-   "venues": 313
+   "venues": 324
   }
  ],
  "tileDegrees": 1,
  "tiles": {
+  "17_-62": {
+   "bytes": 379,
+   "hash": "ca4648abb542ecf9",
+   "venues": 1
+  },
+  "23_52": {
+   "bytes": 2345,
+   "hash": "1722e3161dfd16cb",
+   "venues": 1
+  },
+  "23_55": {
+   "bytes": 4322,
+   "hash": "d2559730ad99d2c7",
+   "venues": 1
+  },
+  "24_54": {
+   "bytes": 8257,
+   "hash": "640eef4d0a7dd47a",
+   "venues": 3
+  },
+  "24_55": {
+   "bytes": 5853,
+   "hash": "9d2a5319d1f8b414",
+   "venues": 6
+  },
+  "25_55": {
+   "bytes": 6178,
+   "hash": "38354f5a2f8f1f61",
+   "venues": 7
+  },
+  "33_66": {
+   "bytes": 688,
+   "hash": "9b7918bf8ffb8ba2",
+   "venues": 1
+  },
   "35_14": {
    "bytes": 4335,
    "hash": "66a94251aadf53aa",
@@ -250,6 +305,11 @@
    "hash": "2732ed4a0cc31211",
    "venues": 4
   },
+  "42_1": {
+   "bytes": 1059,
+   "hash": "56f2c493d5a244c1",
+   "venues": 1
+  },
   "42_10": {
    "bytes": 1609,
    "hash": "1f210862118b00e2",
@@ -401,5 +461,5 @@
    "venues": 2
   }
  },
- "venues": 724
+ "venues": 745
 }

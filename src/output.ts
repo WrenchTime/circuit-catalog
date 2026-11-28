@@ -97,7 +97,10 @@ export function buildFiles(venues: Venue[]): { files: Files; index: Record<strin
 
   const index = {
     formatVersion: FORMAT_VERSION,
-    attribution: "© OpenStreetMap contributors",
+    // The derived database's own notice beside OpenStreetMap's: whoever
+    // redistributes the catalog keeps both, as the ODbL requires.
+    attribution:
+      "Circuit catalog © WrenchTime by MNCS Technologies. Contains data © OpenStreetMap contributors, available under the Open Database License 1.0.",
     license: "ODbL-1.0",
     licenseUrl: "https://www.openstreetmap.org/copyright",
     tileDegrees: TILE_DEG,

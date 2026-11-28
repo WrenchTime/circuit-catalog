@@ -6,9 +6,17 @@ The files are regenerated every month by a GitHub Action from OpenStreetMap thro
 
 ## Licence and attribution
 
-**Data** (`index.json`, `tiles/`, `names/`): © OpenStreetMap contributors, available under the [Open Database License 1.0](https://opendatacommons.org/licenses/odbl/1-0/). See <https://www.openstreetmap.org/copyright>. Anyone showing this data must credit "© OpenStreetMap contributors" and keep derived databases under the ODbL.
+**Data** (`index.json`, `tiles/`, `names/`): Circuit catalog © WrenchTime by MNCS Technologies. Contains data © OpenStreetMap contributors, available under the [Open Database License 1.0](https://opendatacommons.org/licenses/odbl/1-0/). See <https://www.openstreetmap.org/copyright>. The data is under the ODbL 1.0 only, with no further condition. Anyone showing this data must credit "© OpenStreetMap contributors" and keep derived databases under the ODbL.
 
-**Code** (`src/`, `test/`, `.github/`): MIT. Both notices are in [LICENSE](LICENSE).
+**Code** (`src/`, `test/`, `.github/`, `package.json`): MIT, Copyright (c) 2026 WrenchTime by MNCS Technologies. Anyone reusing the code keeps that notice, as the MIT License requires. Both notices are in [LICENSE](LICENSE).
+
+### How to cite
+
+- **Redistributing the database**, whole or adapted: keep the copyright notices intact, as the ODbL requires. The notice travels in `index.json` (`attribution`) and in [LICENSE](LICENSE):
+
+  > Circuit catalog © WrenchTime by MNCS Technologies. Contains data © OpenStreetMap contributors, available under the Open Database License 1.0.
+
+- **Using the data in a product** (an app, a map, a report): "© OpenStreetMap contributors" is required. We would also appreciate a mention of "WrenchTime by MNCS Technologies" beside it. That is a request, not a condition of the licence.
 
 No data from any other source enters this repository: no vendor track databases, no other datasets, and no start/finish lines placed by app users.
 
@@ -37,7 +45,7 @@ The size comes from the Italy run, one of the denser countries: with 2 degree ce
 {
   "formatVersion": 1,
   "buildDate": "2026-11-28",
-  "attribution": "© OpenStreetMap contributors",
+  "attribution": "Circuit catalog © WrenchTime by MNCS Technologies. Contains data © OpenStreetMap contributors, available under the Open Database License 1.0.",
   "license": "ODbL-1.0",
   "licenseUrl": "https://www.openstreetmap.org/copyright",
   "tileDegrees": 1,

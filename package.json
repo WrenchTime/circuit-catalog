@@ -4,6 +4,7 @@
   "private": true,
   "description": "Race tracks from OpenStreetMap, grouped into venues and tiled for the WrenchTime app.",
   "license": "MIT",
+  "author": "WrenchTime by MNCS Technologies",
   "type": "module",
   "engines": { "node": ">=26" },
   "scripts": {
