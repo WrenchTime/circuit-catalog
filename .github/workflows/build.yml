@@ -1,9 +1,11 @@
 name: Build catalog
 
 on:
-  schedule:
-    # Monthly, on the 3rd at 03:17 UTC, away from the top of the hour.
-    - cron: "17 3 3 * *"
+  # The monthly schedule stays off until the extraction source is settled:
+  # the public Overpass servers ask automated jobs to use their own instance.
+  # schedule:
+  #   # Monthly, on the 3rd at 03:17 UTC, away from the top of the hour.
+  #   - cron: "17 3 3 * *"
   workflow_dispatch:
     inputs:
       region:
