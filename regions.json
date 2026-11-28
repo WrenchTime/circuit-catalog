@@ -1,0 +1,1227 @@
+[
+ {
+  "adminLevel": 2,
+  "code": "AD",
+  "name": "Andorra"
+ },
+ {
+  "adminLevel": 2,
+  "code": "AE",
+  "name": "United Arab Emirates"
+ },
+ {
+  "adminLevel": 2,
+  "code": "AF",
+  "name": "Afghanistan"
+ },
+ {
+  "adminLevel": 2,
+  "code": "AG",
+  "name": "Antigua and Barbuda"
+ },
+ {
+  "adminLevel": 2,
+  "code": "AI",
+  "name": "Anguilla"
+ },
+ {
+  "adminLevel": 2,
+  "code": "AL",
+  "name": "Albania"
+ },
+ {
+  "adminLevel": 2,
+  "code": "AM",
+  "name": "Armenia"
+ },
+ {
+  "adminLevel": 2,
+  "code": "AO",
+  "name": "Angola"
+ },
+ {
+  "adminLevel": 2,
+  "code": "AR",
+  "name": "Argentina"
+ },
+ {
+  "adminLevel": 4,
+  "code": "AS",
+  "name": "American Samoa"
+ },
+ {
+  "adminLevel": 2,
+  "code": "AT",
+  "name": "Austria"
+ },
+ {
+  "adminLevel": 2,
+  "code": "AU",
+  "name": "Australia"
+ },
+ {
+  "adminLevel": 3,
+  "code": "AW",
+  "name": "Aruba"
+ },
+ {
+  "adminLevel": 3,
+  "code": "AX",
+  "name": "Åland Islands"
+ },
+ {
+  "adminLevel": 2,
+  "code": "AZ",
+  "name": "Azerbaijan"
+ },
+ {
+  "adminLevel": 2,
+  "code": "BA",
+  "name": "Bosnia and Herzegovina"
+ },
+ {
+  "adminLevel": 2,
+  "code": "BB",
+  "name": "Barbados"
+ },
+ {
+  "adminLevel": 2,
+  "code": "BD",
+  "name": "Bangladesh"
+ },
+ {
+  "adminLevel": 2,
+  "code": "BE",
+  "name": "Belgium"
+ },
+ {
+  "adminLevel": 2,
+  "code": "BF",
+  "name": "Burkina Faso"
+ },
+ {
+  "adminLevel": 2,
+  "code": "BG",
+  "name": "Bulgaria"
+ },
+ {
+  "adminLevel": 2,
+  "code": "BH",
+  "name": "Bahrain"
+ },
+ {
+  "adminLevel": 2,
+  "code": "BI",
+  "name": "Burundi"
+ },
+ {
+  "adminLevel": 2,
+  "code": "BJ",
+  "name": "Benin"
+ },
+ {
+  "adminLevel": 3,
+  "code": "BL",
+  "name": "Saint Barthélemy"
+ },
+ {
+  "adminLevel": 2,
+  "code": "BM",
+  "name": "Bermuda"
+ },
+ {
+  "adminLevel": 2,
+  "code": "BN",
+  "name": "Brunei"
+ },
+ {
+  "adminLevel": 2,
+  "code": "BO",
+  "name": "Bolivia"
+ },
+ {
+  "adminLevel": 2,
+  "code": "BR",
+  "name": "Brazil"
+ },
+ {
+  "adminLevel": 2,
+  "code": "BS",
+  "name": "Bahamas"
+ },
+ {
+  "adminLevel": 2,
+  "code": "BT",
+  "name": "Bhutan"
+ },
+ {
+  "adminLevel": 4,
+  "code": "BV",
+  "name": "Bouvet Island"
+ },
+ {
+  "adminLevel": 2,
+  "code": "BW",
+  "name": "Botswana"
+ },
+ {
+  "adminLevel": 2,
+  "code": "BY",
+  "name": "Belarus"
+ },
+ {
+  "adminLevel": 2,
+  "code": "BZ",
+  "name": "Belize"
+ },
+ {
+  "adminLevel": 2,
+  "code": "CA",
+  "name": "Canada"
+ },
+ {
+  "adminLevel": 4,
+  "code": "CC",
+  "name": "Cocos (Keeling) Islands"
+ },
+ {
+  "adminLevel": 2,
+  "code": "CD",
+  "name": "Democratic Republic of the Congo"
+ },
+ {
+  "adminLevel": 2,
+  "code": "CF",
+  "name": "Central African Republic"
+ },
+ {
+  "adminLevel": 2,
+  "code": "CG",
+  "name": "Congo-Brazzaville"
+ },
+ {
+  "adminLevel": 2,
+  "code": "CH",
+  "name": "Switzerland"
+ },
+ {
+  "adminLevel": 2,
+  "code": "CI",
+  "name": "Ivory Coast"
+ },
+ {
+  "adminLevel": 2,
+  "code": "CK",
+  "name": "Cook Islands"
+ },
+ {
+  "adminLevel": 2,
+  "code": "CL",
+  "name": "Chile"
+ },
+ {
+  "adminLevel": 2,
+  "code": "CM",
+  "name": "Cameroon"
+ },
+ {
+  "adminLevel": 2,
+  "code": "CN",
+  "name": "China"
+ },
+ {
+  "adminLevel": 2,
+  "code": "CO",
+  "name": "Colombia"
+ },
+ {
+  "adminLevel": 2,
+  "code": "CR",
+  "name": "Costa Rica"
+ },
+ {
+  "adminLevel": 2,
+  "code": "CU",
+  "name": "Cuba"
+ },
+ {
+  "adminLevel": 2,
+  "code": "CV",
+  "name": "Cape Verde"
+ },
+ {
+  "adminLevel": 3,
+  "code": "CW",
+  "name": "Curacao"
+ },
+ {
+  "adminLevel": 4,
+  "code": "CX",
+  "name": "Christmas Island"
+ },
+ {
+  "adminLevel": 2,
+  "code": "CY",
+  "name": "Cyprus"
+ },
+ {
+  "adminLevel": 2,
+  "code": "CZ",
+  "name": "Czechia"
+ },
+ {
+  "adminLevel": 2,
+  "code": "DE",
+  "name": "Germany"
+ },
+ {
+  "adminLevel": 2,
+  "code": "DJ",
+  "name": "Djibouti"
+ },
+ {
+  "adminLevel": 2,
+  "code": "DK",
+  "name": "Denmark"
+ },
+ {
+  "adminLevel": 2,
+  "code": "DM",
+  "name": "Dominica"
+ },
+ {
+  "adminLevel": 2,
+  "code": "DO",
+  "name": "Dominican Republic"
+ },
+ {
+  "adminLevel": 2,
+  "code": "DZ",
+  "name": "Algeria"
+ },
+ {
+  "adminLevel": 2,
+  "code": "EC",
+  "name": "Ecuador"
+ },
+ {
+  "adminLevel": 2,
+  "code": "EE",
+  "name": "Estonia"
+ },
+ {
+  "adminLevel": 2,
+  "code": "EG",
+  "name": "Egypt"
+ },
+ {
+  "adminLevel": 99,
+  "code": "EH",
+  "name": "Western Sahara"
+ },
+ {
+  "adminLevel": 2,
+  "code": "ER",
+  "name": "Eritrea"
+ },
+ {
+  "adminLevel": 2,
+  "code": "ES",
+  "name": "Spain"
+ },
+ {
+  "adminLevel": 2,
+  "code": "ET",
+  "name": "Ethiopia"
+ },
+ {
+  "adminLevel": 2,
+  "code": "FI",
+  "name": "Finland"
+ },
+ {
+  "adminLevel": 2,
+  "code": "FJ",
+  "name": "Fiji"
+ },
+ {
+  "adminLevel": 2,
+  "code": "FK",
+  "name": "Falkland Islands"
+ },
+ {
+  "adminLevel": 2,
+  "code": "FM",
+  "name": "Federated States of Micronesia"
+ },
+ {
+  "adminLevel": 2,
+  "code": "FO",
+  "name": "Faroe Islands"
+ },
+ {
+  "adminLevel": 2,
+  "code": "FR",
+  "name": "France"
+ },
+ {
+  "adminLevel": 2,
+  "code": "GA",
+  "name": "Gabon"
+ },
+ {
+  "adminLevel": 2,
+  "code": "GB",
+  "name": "United Kingdom"
+ },
+ {
+  "adminLevel": 2,
+  "code": "GD",
+  "name": "Grenada"
+ },
+ {
+  "adminLevel": 2,
+  "code": "GE",
+  "name": "Georgia"
+ },
+ {
+  "adminLevel": 3,
+  "code": "GF",
+  "name": "French Guiana"
+ },
+ {
+  "adminLevel": 2,
+  "code": "GG",
+  "name": "Guernsey"
+ },
+ {
+  "adminLevel": 2,
+  "code": "GH",
+  "name": "Ghana"
+ },
+ {
+  "adminLevel": 2,
+  "code": "GI",
+  "name": "Gibraltar"
+ },
+ {
+  "adminLevel": 2,
+  "code": "GL",
+  "name": "Greenland"
+ },
+ {
+  "adminLevel": 2,
+  "code": "GM",
+  "name": "The Gambia"
+ },
+ {
+  "adminLevel": 2,
+  "code": "GN",
+  "name": "Guinea"
+ },
+ {
+  "adminLevel": 3,
+  "code": "GP",
+  "name": "Guadeloupe"
+ },
+ {
+  "adminLevel": 2,
+  "code": "GQ",
+  "name": "Equatorial Guinea"
+ },
+ {
+  "adminLevel": 2,
+  "code": "GR",
+  "name": "Greece"
+ },
+ {
+  "adminLevel": 2,
+  "code": "GS",
+  "name": "South Georgia and the South Sandwich Islands"
+ },
+ {
+  "adminLevel": 2,
+  "code": "GT",
+  "name": "Guatemala"
+ },
+ {
+  "adminLevel": 4,
+  "code": "GU",
+  "name": "Guam"
+ },
+ {
+  "adminLevel": 2,
+  "code": "GW",
+  "name": "Guinea-Bissau"
+ },
+ {
+  "adminLevel": 2,
+  "code": "GY",
+  "name": "Guyana"
+ },
+ {
+  "adminLevel": 3,
+  "code": "HK",
+  "name": "Hong Kong"
+ },
+ {
+  "adminLevel": 4,
+  "code": "HM",
+  "name": "Heard Island and McDonald Islands"
+ },
+ {
+  "adminLevel": 2,
+  "code": "HN",
+  "name": "Honduras"
+ },
+ {
+  "adminLevel": 2,
+  "code": "HR",
+  "name": "Croatia"
+ },
+ {
+  "adminLevel": 2,
+  "code": "HT",
+  "name": "Haiti"
+ },
+ {
+  "adminLevel": 2,
+  "code": "HU",
+  "name": "Hungary"
+ },
+ {
+  "adminLevel": 2,
+  "code": "ID",
+  "name": "Indonesia"
+ },
+ {
+  "adminLevel": 2,
+  "code": "IE",
+  "name": "Ireland"
+ },
+ {
+  "adminLevel": 2,
+  "code": "IL",
+  "name": "Israel"
+ },
+ {
+  "adminLevel": 2,
+  "code": "IM",
+  "name": "Isle of Man"
+ },
+ {
+  "adminLevel": 2,
+  "code": "IN",
+  "name": "India"
+ },
+ {
+  "adminLevel": 2,
+  "code": "IO",
+  "name": "British Indian Ocean Territory"
+ },
+ {
+  "adminLevel": 2,
+  "code": "IQ",
+  "name": "Iraq"
+ },
+ {
+  "adminLevel": 2,
+  "code": "IR",
+  "name": "Iran"
+ },
+ {
+  "adminLevel": 2,
+  "code": "IS",
+  "name": "Iceland"
+ },
+ {
+  "adminLevel": 2,
+  "code": "IT",
+  "name": "Italy"
+ },
+ {
+  "adminLevel": 2,
+  "code": "JE",
+  "name": "Jersey"
+ },
+ {
+  "adminLevel": 2,
+  "code": "JM",
+  "name": "Jamaica"
+ },
+ {
+  "adminLevel": 2,
+  "code": "JO",
+  "name": "Jordan"
+ },
+ {
+  "adminLevel": 2,
+  "code": "JP",
+  "name": "Japan"
+ },
+ {
+  "adminLevel": 2,
+  "code": "KE",
+  "name": "Kenya"
+ },
+ {
+  "adminLevel": 2,
+  "code": "KG",
+  "name": "Kyrgyzstan"
+ },
+ {
+  "adminLevel": 2,
+  "code": "KH",
+  "name": "Cambodia"
+ },
+ {
+  "adminLevel": 2,
+  "code": "KI",
+  "name": "Kiribati"
+ },
+ {
+  "adminLevel": 2,
+  "code": "KM",
+  "name": "Comoros"
+ },
+ {
+  "adminLevel": 2,
+  "code": "KN",
+  "name": "Saint Kitts and Nevis"
+ },
+ {
+  "adminLevel": 2,
+  "code": "KP",
+  "name": "North Korea"
+ },
+ {
+  "adminLevel": 2,
+  "code": "KR",
+  "name": "South Korea"
+ },
+ {
+  "adminLevel": 2,
+  "code": "KW",
+  "name": "Kuwait"
+ },
+ {
+  "adminLevel": 2,
+  "code": "KY",
+  "name": "Cayman Islands"
+ },
+ {
+  "adminLevel": 2,
+  "code": "KZ",
+  "name": "Kazakhstan"
+ },
+ {
+  "adminLevel": 2,
+  "code": "LA",
+  "name": "Laos"
+ },
+ {
+  "adminLevel": 2,
+  "code": "LB",
+  "name": "Lebanon"
+ },
+ {
+  "adminLevel": 2,
+  "code": "LC",
+  "name": "Saint Lucia"
+ },
+ {
+  "adminLevel": 2,
+  "code": "LI",
+  "name": "Liechtenstein"
+ },
+ {
+  "adminLevel": 2,
+  "code": "LK",
+  "name": "Sri Lanka"
+ },
+ {
+  "adminLevel": 2,
+  "code": "LR",
+  "name": "Liberia"
+ },
+ {
+  "adminLevel": 2,
+  "code": "LS",
+  "name": "Lesotho"
+ },
+ {
+  "adminLevel": 2,
+  "code": "LT",
+  "name": "Lithuania"
+ },
+ {
+  "adminLevel": 2,
+  "code": "LU",
+  "name": "Luxembourg"
+ },
+ {
+  "adminLevel": 2,
+  "code": "LV",
+  "name": "Latvia"
+ },
+ {
+  "adminLevel": 2,
+  "code": "LY",
+  "name": "Libya"
+ },
+ {
+  "adminLevel": 2,
+  "code": "MA",
+  "name": "Morocco"
+ },
+ {
+  "adminLevel": 2,
+  "code": "MC",
+  "name": "Monaco"
+ },
+ {
+  "adminLevel": 2,
+  "code": "MD",
+  "name": "Moldova"
+ },
+ {
+  "adminLevel": 2,
+  "code": "ME",
+  "name": "Montenegro"
+ },
+ {
+  "adminLevel": 3,
+  "code": "MF",
+  "name": "Saint Martin"
+ },
+ {
+  "adminLevel": 2,
+  "code": "MG",
+  "name": "Madagascar"
+ },
+ {
+  "adminLevel": 2,
+  "code": "MH",
+  "name": "Marshall Islands"
+ },
+ {
+  "adminLevel": 2,
+  "code": "MK",
+  "name": "North Macedonia"
+ },
+ {
+  "adminLevel": 2,
+  "code": "ML",
+  "name": "Mali"
+ },
+ {
+  "adminLevel": 2,
+  "code": "MM",
+  "name": "Myanmar"
+ },
+ {
+  "adminLevel": 2,
+  "code": "MN",
+  "name": "Mongolia"
+ },
+ {
+  "adminLevel": 3,
+  "code": "MO",
+  "name": "Macau"
+ },
+ {
+  "adminLevel": 4,
+  "code": "MP",
+  "name": "Northern Mariana Islands"
+ },
+ {
+  "adminLevel": 3,
+  "code": "MQ",
+  "name": "Martinique"
+ },
+ {
+  "adminLevel": 2,
+  "code": "MR",
+  "name": "Mauritania"
+ },
+ {
+  "adminLevel": 2,
+  "code": "MS",
+  "name": "Montserrat"
+ },
+ {
+  "adminLevel": 2,
+  "code": "MT",
+  "name": "Malta"
+ },
+ {
+  "adminLevel": 2,
+  "code": "MU",
+  "name": "Mauritius"
+ },
+ {
+  "adminLevel": 2,
+  "code": "MV",
+  "name": "Maldives"
+ },
+ {
+  "adminLevel": 2,
+  "code": "MW",
+  "name": "Malawi"
+ },
+ {
+  "adminLevel": 2,
+  "code": "MX",
+  "name": "Mexico"
+ },
+ {
+  "adminLevel": 2,
+  "code": "MY",
+  "name": "Malaysia"
+ },
+ {
+  "adminLevel": 2,
+  "code": "MZ",
+  "name": "Mozambique"
+ },
+ {
+  "adminLevel": 2,
+  "code": "NA",
+  "name": "Namibia"
+ },
+ {
+  "adminLevel": 3,
+  "code": "NC",
+  "name": "New Caledonia"
+ },
+ {
+  "adminLevel": 2,
+  "code": "NE",
+  "name": "Niger"
+ },
+ {
+  "adminLevel": 4,
+  "code": "NF",
+  "name": "Norfolk Island"
+ },
+ {
+  "adminLevel": 2,
+  "code": "NG",
+  "name": "Nigeria"
+ },
+ {
+  "adminLevel": 2,
+  "code": "NI",
+  "name": "Nicaragua"
+ },
+ {
+  "adminLevel": 2,
+  "code": "NL",
+  "name": "Netherlands"
+ },
+ {
+  "adminLevel": 2,
+  "code": "NO",
+  "name": "Norway"
+ },
+ {
+  "adminLevel": 2,
+  "code": "NP",
+  "name": "Nepal"
+ },
+ {
+  "adminLevel": 2,
+  "code": "NR",
+  "name": "Nauru"
+ },
+ {
+  "adminLevel": 2,
+  "code": "NU",
+  "name": "Niue"
+ },
+ {
+  "adminLevel": 2,
+  "code": "NZ",
+  "name": "New Zealand"
+ },
+ {
+  "adminLevel": 2,
+  "code": "OM",
+  "name": "Oman"
+ },
+ {
+  "adminLevel": 2,
+  "code": "PA",
+  "name": "Panama"
+ },
+ {
+  "adminLevel": 2,
+  "code": "PE",
+  "name": "Peru"
+ },
+ {
+  "adminLevel": 3,
+  "code": "PF",
+  "name": "French Polynesia"
+ },
+ {
+  "adminLevel": 2,
+  "code": "PG",
+  "name": "Papua New Guinea"
+ },
+ {
+  "adminLevel": 2,
+  "code": "PH",
+  "name": "Philippines"
+ },
+ {
+  "adminLevel": 2,
+  "code": "PK",
+  "name": "Pakistan"
+ },
+ {
+  "adminLevel": 2,
+  "code": "PL",
+  "name": "Poland"
+ },
+ {
+  "adminLevel": 3,
+  "code": "PM",
+  "name": "Saint Pierre and Miquelon"
+ },
+ {
+  "adminLevel": 2,
+  "code": "PN",
+  "name": "Pitcairn Islands"
+ },
+ {
+  "adminLevel": 4,
+  "code": "PR",
+  "name": "Puerto Rico"
+ },
+ {
+  "adminLevel": 2,
+  "code": "PT",
+  "name": "Portugal"
+ },
+ {
+  "adminLevel": 2,
+  "code": "PW",
+  "name": "Palau"
+ },
+ {
+  "adminLevel": 2,
+  "code": "PY",
+  "name": "Paraguay"
+ },
+ {
+  "adminLevel": 2,
+  "code": "QA",
+  "name": "Qatar"
+ },
+ {
+  "adminLevel": 3,
+  "code": "RE",
+  "name": "Réunion"
+ },
+ {
+  "adminLevel": 2,
+  "code": "RO",
+  "name": "Romania"
+ },
+ {
+  "adminLevel": 2,
+  "code": "RS",
+  "name": "Serbia"
+ },
+ {
+  "adminLevel": 2,
+  "code": "RU",
+  "name": "Russia"
+ },
+ {
+  "adminLevel": 2,
+  "code": "RW",
+  "name": "Rwanda"
+ },
+ {
+  "adminLevel": 2,
+  "code": "SA",
+  "name": "Saudi Arabia"
+ },
+ {
+  "adminLevel": 2,
+  "code": "SB",
+  "name": "Solomon Islands"
+ },
+ {
+  "adminLevel": 2,
+  "code": "SC",
+  "name": "Seychelles"
+ },
+ {
+  "adminLevel": 2,
+  "code": "SD",
+  "name": "Sudan"
+ },
+ {
+  "adminLevel": 2,
+  "code": "SE",
+  "name": "Sweden"
+ },
+ {
+  "adminLevel": 2,
+  "code": "SG",
+  "name": "Singapore"
+ },
+ {
+  "adminLevel": 2,
+  "code": "SH",
+  "name": "Saint Helena, Ascension and Tristan da Cunha"
+ },
+ {
+  "adminLevel": 2,
+  "code": "SI",
+  "name": "Slovenia"
+ },
+ {
+  "adminLevel": 2,
+  "code": "SK",
+  "name": "Slovakia"
+ },
+ {
+  "adminLevel": 2,
+  "code": "SL",
+  "name": "Sierra Leone"
+ },
+ {
+  "adminLevel": 2,
+  "code": "SM",
+  "name": "San Marino"
+ },
+ {
+  "adminLevel": 2,
+  "code": "SN",
+  "name": "Senegal"
+ },
+ {
+  "adminLevel": 2,
+  "code": "SO",
+  "name": "Somalia"
+ },
+ {
+  "adminLevel": 2,
+  "code": "SR",
+  "name": "Suriname"
+ },
+ {
+  "adminLevel": 2,
+  "code": "SS",
+  "name": "South Sudan"
+ },
+ {
+  "adminLevel": 2,
+  "code": "ST",
+  "name": "São Tomé and Príncipe"
+ },
+ {
+  "adminLevel": 2,
+  "code": "SV",
+  "name": "El Salvador"
+ },
+ {
+  "adminLevel": 3,
+  "code": "SX",
+  "name": "Sint Maarten"
+ },
+ {
+  "adminLevel": 2,
+  "code": "SY",
+  "name": "Syria"
+ },
+ {
+  "adminLevel": 2,
+  "code": "SZ",
+  "name": "Eswatini"
+ },
+ {
+  "adminLevel": 2,
+  "code": "TC",
+  "name": "Turks and Caicos Islands"
+ },
+ {
+  "adminLevel": 2,
+  "code": "TD",
+  "name": "Chad"
+ },
+ {
+  "adminLevel": 3,
+  "code": "TF",
+  "name": "French Southern and Antarctic Lands"
+ },
+ {
+  "adminLevel": 2,
+  "code": "TG",
+  "name": "Togo"
+ },
+ {
+  "adminLevel": 2,
+  "code": "TH",
+  "name": "Thailand"
+ },
+ {
+  "adminLevel": 2,
+  "code": "TJ",
+  "name": "Tajikistan"
+ },
+ {
+  "adminLevel": 2,
+  "code": "TK",
+  "name": "Tokelau"
+ },
+ {
+  "adminLevel": 2,
+  "code": "TL",
+  "name": "East Timor"
+ },
+ {
+  "adminLevel": 2,
+  "code": "TM",
+  "name": "Turkmenistan"
+ },
+ {
+  "adminLevel": 2,
+  "code": "TN",
+  "name": "Tunisia"
+ },
+ {
+  "adminLevel": 2,
+  "code": "TO",
+  "name": "Tonga"
+ },
+ {
+  "adminLevel": 2,
+  "code": "TR",
+  "name": "Turkey"
+ },
+ {
+  "adminLevel": 2,
+  "code": "TT",
+  "name": "Trinidad and Tobago"
+ },
+ {
+  "adminLevel": 2,
+  "code": "TV",
+  "name": "Tuvalu"
+ },
+ {
+  "adminLevel": 2,
+  "code": "TW",
+  "name": "Taiwan"
+ },
+ {
+  "adminLevel": 2,
+  "code": "TZ",
+  "name": "Tanzania"
+ },
+ {
+  "adminLevel": 2,
+  "code": "UA",
+  "name": "Ukraine"
+ },
+ {
+  "adminLevel": 2,
+  "code": "UG",
+  "name": "Uganda"
+ },
+ {
+  "adminLevel": 2,
+  "code": "US",
+  "name": "United States"
+ },
+ {
+  "adminLevel": 2,
+  "code": "UY",
+  "name": "Uruguay"
+ },
+ {
+  "adminLevel": 2,
+  "code": "UZ",
+  "name": "Uzbekistan"
+ },
+ {
+  "adminLevel": 2,
+  "code": "VA",
+  "name": "Vatican City"
+ },
+ {
+  "adminLevel": 2,
+  "code": "VC",
+  "name": "Saint Vincent and the Grenadines"
+ },
+ {
+  "adminLevel": 2,
+  "code": "VE",
+  "name": "Venezuela"
+ },
+ {
+  "adminLevel": 2,
+  "code": "VG",
+  "name": "British Virgin Islands"
+ },
+ {
+  "adminLevel": 4,
+  "code": "VI",
+  "name": "United States Virgin Islands"
+ },
+ {
+  "adminLevel": 2,
+  "code": "VN",
+  "name": "Vietnam"
+ },
+ {
+  "adminLevel": 2,
+  "code": "VU",
+  "name": "Vanuatu"
+ },
+ {
+  "adminLevel": 3,
+  "code": "WF",
+  "name": "Wallis and Futuna"
+ },
+ {
+  "adminLevel": 2,
+  "code": "WS",
+  "name": "Samoa"
+ },
+ {
+  "adminLevel": 2,
+  "code": "XK",
+  "name": "Kosovo"
+ },
+ {
+  "adminLevel": 2,
+  "code": "YE",
+  "name": "Yemen"
+ },
+ {
+  "adminLevel": 3,
+  "code": "YT",
+  "name": "Mayotte"
+ },
+ {
+  "adminLevel": 2,
+  "code": "ZA",
+  "name": "South Africa"
+ },
+ {
+  "adminLevel": 2,
+  "code": "ZM",
+  "name": "Zambia"
+ },
+ {
+  "adminLevel": 2,
+  "code": "ZW",
+  "name": "Zimbabwe"
+ }
+]
