@@ -9,9 +9,10 @@
   "engines": { "node": ">=26" },
   "scripts": {
     "build": "node src/cli.ts build",
-    "build:region": "node src/cli.ts build --region",
-    "rebuild": "node src/cli.ts build --no-fetch",
-    "countries": "node src/cli.ts countries",
+    "build:cache": "node src/cli.ts build --from-cache",
+    "index": "node src/cli.ts index",
+    "plan": "node src/cli.ts plan",
+    "regions": "node src/cli.ts regions",
     "test": "node --test test/*.test.ts"
   }
 }

@@ -1,0 +1,328 @@
+{
+ "attribution": "Circuit catalog © WrenchTime by MNCS Technologies. Contains data © OpenStreetMap contributors, available under the Open Database License 1.0.",
+ "bbox": [
+  36761040,
+  6958381,
+  46437283,
+  18475706
+ ],
+ "buildDate": "2026-11-28",
+ "country": "IT",
+ "formatVersion": 2,
+ "license": "ODbL-1.0",
+ "licenseUrl": "https://www.openstreetmap.org/copyright",
+ "names": {
+  "bytes": 21204,
+  "hash": "b3049bfe1e71a133",
+  "venues": 310
+ },
+ "tileDegrees": 1,
+ "tiles": {
+  "36_14": {
+   "bytes": 3914,
+   "hash": "485464fd00eb54ce",
+   "venues": 5
+  },
+  "36_15": {
+   "bytes": 1437,
+   "hash": "2b48d2df9f1e13b1",
+   "venues": 2
+  },
+  "37_12": {
+   "bytes": 3868,
+   "hash": "21a038b16d2b32bf",
+   "venues": 4
+  },
+  "37_13": {
+   "bytes": 7130,
+   "hash": "a62003dcc9f052b9",
+   "venues": 10
+  },
+  "37_14": {
+   "bytes": 9647,
+   "hash": "93fb45bdd3972fe7",
+   "venues": 12
+  },
+  "37_15": {
+   "bytes": 8810,
+   "hash": "2543279ff9282027",
+   "venues": 10
+  },
+  "38_12": {
+   "bytes": 563,
+   "hash": "6b7829270549ca10",
+   "venues": 1
+  },
+  "38_13": {
+   "bytes": 6653,
+   "hash": "2243cb2126a547d1",
+   "venues": 8
+  },
+  "38_14": {
+   "bytes": 2860,
+   "hash": "3bb1a65342a19d40",
+   "venues": 4
+  },
+  "38_15": {
+   "bytes": 3944,
+   "hash": "26804092c9e4bd7a",
+   "venues": 7
+  },
+  "38_16": {
+   "bytes": 7192,
+   "hash": "0f8f6d2cc1bc5ac5",
+   "venues": 11
+  },
+  "38_8": {
+   "bytes": 581,
+   "hash": "8cd20655e8d16764",
+   "venues": 1
+  },
+  "39_15": {
+   "bytes": 883,
+   "hash": "27ea6d67cf82e597",
+   "venues": 1
+  },
+  "39_16": {
+   "bytes": 7900,
+   "hash": "60a71a4a4d119e0b",
+   "venues": 11
+  },
+  "39_18": {
+   "bytes": 4570,
+   "hash": "1a2cbb924e6d8a5e",
+   "venues": 6
+  },
+  "39_8": {
+   "bytes": 10283,
+   "hash": "2f33c47b77f8b3bc",
+   "venues": 12
+  },
+  "39_9": {
+   "bytes": 5654,
+   "hash": "b750ea0164f0a7df",
+   "venues": 8
+  },
+  "40_14": {
+   "bytes": 17474,
+   "hash": "b97fd2fe5228ab04",
+   "venues": 15
+  },
+  "40_15": {
+   "bytes": 6987,
+   "hash": "538289b78d7771a9",
+   "venues": 12
+  },
+  "40_16": {
+   "bytes": 11498,
+   "hash": "ce1b9113605583fb",
+   "venues": 11
+  },
+  "40_17": {
+   "bytes": 21114,
+   "hash": "7bf541a90b07257d",
+   "venues": 23
+  },
+  "40_18": {
+   "bytes": 10781,
+   "hash": "9f3338e0297b08c6",
+   "venues": 14
+  },
+  "40_8": {
+   "bytes": 9061,
+   "hash": "d1f3e21b74fcc464",
+   "venues": 11
+  },
+  "40_9": {
+   "bytes": 8013,
+   "hash": "f7cd7188370f023f",
+   "venues": 10
+  },
+  "41_12": {
+   "bytes": 16935,
+   "hash": "d19988f5204d75c5",
+   "venues": 17
+  },
+  "41_13": {
+   "bytes": 8483,
+   "hash": "fbbe424fe005ceb3",
+   "venues": 12
+  },
+  "41_14": {
+   "bytes": 12389,
+   "hash": "d6c396eef06f6283",
+   "venues": 15
+  },
+  "41_15": {
+   "bytes": 9777,
+   "hash": "63e013b927c97928",
+   "venues": 12
+  },
+  "41_16": {
+   "bytes": 667,
+   "hash": "0ebf322a816394de",
+   "venues": 1
+  },
+  "41_8": {
+   "bytes": 1562,
+   "hash": "9b469d3048a6deb3",
+   "venues": 2
+  },
+  "41_9": {
+   "bytes": 3446,
+   "hash": "99e1dd273baed622",
+   "venues": 4
+  },
+  "42_10": {
+   "bytes": 1609,
+   "hash": "b6a588afbf918fdc",
+   "venues": 2
+  },
+  "42_11": {
+   "bytes": 3004,
+   "hash": "b0158763313b5003",
+   "venues": 3
+  },
+  "42_12": {
+   "bytes": 17720,
+   "hash": "ce1be58e15e8e234",
+   "venues": 13
+  },
+  "42_13": {
+   "bytes": 14909,
+   "hash": "ca1240ffba9ab776",
+   "venues": 19
+  },
+  "42_14": {
+   "bytes": 12668,
+   "hash": "8652b96855e6ff15",
+   "venues": 14
+  },
+  "43_10": {
+   "bytes": 8919,
+   "hash": "862f9bc0062c49bc",
+   "venues": 10
+  },
+  "43_11": {
+   "bytes": 28467,
+   "hash": "7a012be99ecc075b",
+   "venues": 21
+  },
+  "43_12": {
+   "bytes": 34162,
+   "hash": "687de976a37f2063",
+   "venues": 32
+  },
+  "43_13": {
+   "bytes": 23167,
+   "hash": "358edc21c87eb43a",
+   "venues": 26
+  },
+  "43_7": {
+   "bytes": 930,
+   "hash": "4ef24cb5d30c3ca3",
+   "venues": 1
+  },
+  "44_10": {
+   "bytes": 39347,
+   "hash": "5ab78be08012d52d",
+   "venues": 41
+  },
+  "44_11": {
+   "bytes": 31272,
+   "hash": "cd2b1b94bd83c638",
+   "venues": 32
+  },
+  "44_12": {
+   "bytes": 10752,
+   "hash": "116faf564a6b008f",
+   "venues": 10
+  },
+  "44_7": {
+   "bytes": 12137,
+   "hash": "7a2241289151730e",
+   "venues": 14
+  },
+  "44_8": {
+   "bytes": 11929,
+   "hash": "50f34a49c0900904",
+   "venues": 14
+  },
+  "44_9": {
+   "bytes": 5348,
+   "hash": "f74f1312b4c1a0dc",
+   "venues": 7
+  },
+  "45_10": {
+   "bytes": 25685,
+   "hash": "8876f5e66bde48de",
+   "venues": 23
+  },
+  "45_11": {
+   "bytes": 25677,
+   "hash": "45b39f0f06887c1b",
+   "venues": 30
+  },
+  "45_12": {
+   "bytes": 20412,
+   "hash": "ee7df4a843e530d6",
+   "venues": 24
+  },
+  "45_13": {
+   "bytes": 14278,
+   "hash": "bef59dd0a2907dcf",
+   "venues": 9
+  },
+  "45_6": {
+   "bytes": 507,
+   "hash": "a25983ceddf57ece",
+   "venues": 1
+  },
+  "45_7": {
+   "bytes": 14755,
+   "hash": "84c73ae60f9f43bf",
+   "venues": 13
+  },
+  "45_8": {
+   "bytes": 60172,
+   "hash": "ea439f3884d70893",
+   "venues": 36
+  },
+  "45_9": {
+   "bytes": 41168,
+   "hash": "c60a2b6d48418329",
+   "venues": 34
+  },
+  "46_10": {
+   "bytes": 3788,
+   "hash": "13fa32fec9fb5108",
+   "venues": 2
+  },
+  "46_11": {
+   "bytes": 5398,
+   "hash": "039db714d735fabc",
+   "venues": 5
+  },
+  "46_12": {
+   "bytes": 1983,
+   "hash": "ddc466b9e3935ea3",
+   "venues": 2
+  },
+  "46_13": {
+   "bytes": 4896,
+   "hash": "0922c1835f96bb65",
+   "venues": 6
+  },
+  "46_8": {
+   "bytes": 537,
+   "hash": "b01cf76016fb2efb",
+   "venues": 1
+  },
+  "46_9": {
+   "bytes": 1433,
+   "hash": "dbe3282ebe58db90",
+   "venues": 2
+  }
+ },
+ "venues": 719
+}

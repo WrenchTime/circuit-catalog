@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { type LatLon, assembleRings, distanceM, simplify } from "../src/geo.ts";
-import { buildFiles, linesJSON, stable, tileName } from "../src/output.ts";
+import { linesJSON, stable, tileName } from "../src/output.ts";
 import { type Region, type RawWay, buildVenues, decodePoints, encodePoints, groupWays, parseRegion } from "../src/venues.ts";
 
 // A metre is about 9e-6 degrees of latitude.
@@ -92,10 +92,4 @@ test("tiles are named by their south-west corner", () => {
 test("serialisation is deterministic and one venue per line", () => {
   assert.equal(stable({ b: 1, a: { d: 2, c: 3 } }), '{"a":{"c":3,"d":2},"b":1}');
   assert.equal(linesJSON({ v: 1 }, "x", [{ b: 2, a: 1 }, 3]), '{"v":1,"x":[\n{"a":1,"b":2},\n3\n]}\n');
-  const venues = buildVenues(region([way(3, line(45, 9, 10), { name: "A" }), way(9, line(40, 15, 10), { name: "B" })]), "IT");
-  const one = buildFiles(venues);
-  const two = buildFiles([...venues].reverse());
-  assert.deepEqual(one.files, two.files);
-  assert.deepEqual(Object.keys(one.files).sort(), ["names/0.json", "tiles/40_15.json", "tiles/45_9.json"]);
-  assert.deepEqual((one.index.countries as Record<string, string[]>).IT, ["40_15", "45_9"]);
 });

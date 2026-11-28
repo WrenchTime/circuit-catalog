@@ -1,0 +1,33 @@
+{
+ "attribution": "Circuit catalog © WrenchTime by MNCS Technologies. Contains data © OpenStreetMap contributors, available under the Open Database License 1.0.",
+ "bbox": [
+  35813770,
+  14279678,
+  36036517,
+  14512917
+ ],
+ "buildDate": "2026-11-28",
+ "country": "MT",
+ "formatVersion": 2,
+ "license": "ODbL-1.0",
+ "licenseUrl": "https://www.openstreetmap.org/copyright",
+ "names": {
+  "bytes": 257,
+  "hash": "e3820746f09de2a5",
+  "venues": 2
+ },
+ "tileDegrees": 1,
+ "tiles": {
+  "35_14": {
+   "bytes": 4335,
+   "hash": "d6de073163016409",
+   "venues": 3
+  },
+  "36_14": {
+   "bytes": 516,
+   "hash": "309569c4e193eacf",
+   "venues": 1
+  }
+ },
+ "venues": 4
+}

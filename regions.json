@@ -1,1227 +1,1885 @@
 [
  {
-  "adminLevel": 2,
   "code": "AD",
+  "enabled": false,
+  "extracts": [
+   "europe/andorra/andorra-latest.osm.pbf"
+  ],
   "name": "Andorra"
  },
  {
-  "adminLevel": 2,
   "code": "AE",
+  "enabled": false,
+  "extracts": [
+   "asia/gcc-states/gcc-states-latest.osm.pbf"
+  ],
   "name": "United Arab Emirates"
  },
  {
-  "adminLevel": 2,
   "code": "AF",
+  "enabled": false,
+  "extracts": [
+   "asia/afghanistan/afghanistan-latest.osm.pbf"
+  ],
   "name": "Afghanistan"
  },
  {
-  "adminLevel": 2,
   "code": "AG",
+  "enabled": false,
+  "extracts": [],
   "name": "Antigua and Barbuda"
  },
  {
-  "adminLevel": 2,
   "code": "AI",
+  "enabled": false,
+  "extracts": [],
   "name": "Anguilla"
  },
  {
-  "adminLevel": 2,
   "code": "AL",
+  "enabled": false,
+  "extracts": [
+   "europe/albania/albania-latest.osm.pbf"
+  ],
   "name": "Albania"
  },
  {
-  "adminLevel": 2,
   "code": "AM",
+  "enabled": false,
+  "extracts": [
+   "asia/armenia/armenia-latest.osm.pbf"
+  ],
   "name": "Armenia"
  },
  {
-  "adminLevel": 2,
   "code": "AO",
+  "enabled": false,
+  "extracts": [
+   "africa/angola/angola-latest.osm.pbf"
+  ],
   "name": "Angola"
  },
  {
-  "adminLevel": 2,
+  "code": "AQ",
+  "enabled": false,
+  "extracts": [
+   "antarctica/antarctica-latest.osm.pbf"
+  ],
+  "name": "AQ"
+ },
+ {
   "code": "AR",
+  "enabled": false,
+  "extracts": [
+   "south-america/argentina/argentina-latest.osm.pbf"
+  ],
   "name": "Argentina"
  },
  {
-  "adminLevel": 4,
   "code": "AS",
+  "enabled": false,
+  "extracts": [],
   "name": "American Samoa"
  },
  {
-  "adminLevel": 2,
   "code": "AT",
+  "enabled": false,
+  "extracts": [
+   "europe/austria/austria-latest.osm.pbf"
+  ],
   "name": "Austria"
  },
  {
-  "adminLevel": 2,
   "code": "AU",
+  "enabled": false,
+  "extracts": [
+   "australia-oceania/australia/australia-latest.osm.pbf"
+  ],
   "name": "Australia"
  },
  {
-  "adminLevel": 3,
   "code": "AW",
+  "enabled": false,
+  "extracts": [],
   "name": "Aruba"
  },
  {
-  "adminLevel": 3,
   "code": "AX",
+  "enabled": false,
+  "extracts": [],
   "name": "Åland Islands"
  },
  {
-  "adminLevel": 2,
   "code": "AZ",
+  "enabled": false,
+  "extracts": [
+   "asia/azerbaijan/azerbaijan-latest.osm.pbf"
+  ],
   "name": "Azerbaijan"
  },
  {
-  "adminLevel": 2,
   "code": "BA",
+  "enabled": false,
+  "extracts": [
+   "europe/bosnia-herzegovina/bosnia-herzegovina-latest.osm.pbf"
+  ],
   "name": "Bosnia and Herzegovina"
  },
  {
-  "adminLevel": 2,
   "code": "BB",
+  "enabled": false,
+  "extracts": [],
   "name": "Barbados"
  },
  {
-  "adminLevel": 2,
   "code": "BD",
+  "enabled": false,
+  "extracts": [
+   "asia/bangladesh/bangladesh-latest.osm.pbf"
+  ],
   "name": "Bangladesh"
  },
  {
-  "adminLevel": 2,
   "code": "BE",
+  "enabled": false,
+  "extracts": [
+   "europe/belgium/belgium-latest.osm.pbf"
+  ],
   "name": "Belgium"
  },
  {
-  "adminLevel": 2,
   "code": "BF",
+  "enabled": false,
+  "extracts": [
+   "africa/burkina-faso/burkina-faso-latest.osm.pbf"
+  ],
   "name": "Burkina Faso"
  },
  {
-  "adminLevel": 2,
   "code": "BG",
+  "enabled": false,
+  "extracts": [
+   "europe/bulgaria/bulgaria-latest.osm.pbf"
+  ],
   "name": "Bulgaria"
  },
  {
-  "adminLevel": 2,
   "code": "BH",
+  "enabled": false,
+  "extracts": [
+   "asia/gcc-states/gcc-states-latest.osm.pbf"
+  ],
   "name": "Bahrain"
  },
  {
-  "adminLevel": 2,
   "code": "BI",
+  "enabled": false,
+  "extracts": [
+   "africa/burundi/burundi-latest.osm.pbf"
+  ],
   "name": "Burundi"
  },
  {
-  "adminLevel": 2,
   "code": "BJ",
+  "enabled": false,
+  "extracts": [
+   "africa/benin/benin-latest.osm.pbf"
+  ],
   "name": "Benin"
  },
  {
-  "adminLevel": 3,
   "code": "BL",
+  "enabled": false,
+  "extracts": [],
   "name": "Saint Barthélemy"
  },
  {
-  "adminLevel": 2,
   "code": "BM",
+  "enabled": false,
+  "extracts": [],
   "name": "Bermuda"
  },
  {
-  "adminLevel": 2,
   "code": "BN",
+  "enabled": false,
+  "extracts": [
+   "asia/malaysia-singapore-brunei/malaysia-singapore-brunei-latest.osm.pbf"
+  ],
   "name": "Brunei"
  },
  {
-  "adminLevel": 2,
   "code": "BO",
+  "enabled": false,
+  "extracts": [
+   "south-america/bolivia/bolivia-latest.osm.pbf"
+  ],
   "name": "Bolivia"
  },
  {
-  "adminLevel": 2,
   "code": "BR",
+  "enabled": false,
+  "extracts": [
+   "south-america/brazil/brazil-latest.osm.pbf"
+  ],
   "name": "Brazil"
  },
  {
-  "adminLevel": 2,
   "code": "BS",
+  "enabled": false,
+  "extracts": [
+   "central-america/bahamas/bahamas-latest.osm.pbf"
+  ],
   "name": "Bahamas"
  },
  {
-  "adminLevel": 2,
   "code": "BT",
+  "enabled": false,
+  "extracts": [
+   "asia/bhutan/bhutan-latest.osm.pbf"
+  ],
   "name": "Bhutan"
  },
  {
-  "adminLevel": 4,
   "code": "BV",
+  "enabled": false,
+  "extracts": [],
   "name": "Bouvet Island"
  },
  {
-  "adminLevel": 2,
   "code": "BW",
+  "enabled": false,
+  "extracts": [
+   "africa/botswana/botswana-latest.osm.pbf"
+  ],
   "name": "Botswana"
  },
  {
-  "adminLevel": 2,
   "code": "BY",
+  "enabled": false,
+  "extracts": [
+   "europe/belarus/belarus-latest.osm.pbf"
+  ],
   "name": "Belarus"
  },
  {
-  "adminLevel": 2,
   "code": "BZ",
+  "enabled": false,
+  "extracts": [
+   "central-america/belize/belize-latest.osm.pbf"
+  ],
   "name": "Belize"
  },
  {
-  "adminLevel": 2,
   "code": "CA",
+  "enabled": false,
+  "extracts": [
+   "north-america/canada/canada-latest.osm.pbf"
+  ],
   "name": "Canada"
  },
  {
-  "adminLevel": 4,
   "code": "CC",
+  "enabled": false,
+  "extracts": [],
   "name": "Cocos (Keeling) Islands"
  },
  {
-  "adminLevel": 2,
   "code": "CD",
+  "enabled": false,
+  "extracts": [
+   "africa/congo-democratic-republic/congo-democratic-republic-latest.osm.pbf"
+  ],
   "name": "Democratic Republic of the Congo"
  },
  {
-  "adminLevel": 2,
   "code": "CF",
+  "enabled": false,
+  "extracts": [
+   "africa/central-african-republic/central-african-republic-latest.osm.pbf"
+  ],
   "name": "Central African Republic"
  },
  {
-  "adminLevel": 2,
   "code": "CG",
+  "enabled": false,
+  "extracts": [
+   "africa/congo-brazzaville/congo-brazzaville-latest.osm.pbf"
+  ],
   "name": "Congo-Brazzaville"
  },
  {
-  "adminLevel": 2,
   "code": "CH",
+  "enabled": false,
+  "extracts": [
+   "europe/switzerland/switzerland-latest.osm.pbf"
+  ],
   "name": "Switzerland"
  },
  {
-  "adminLevel": 2,
   "code": "CI",
+  "enabled": false,
+  "extracts": [
+   "africa/ivory-coast/ivory-coast-latest.osm.pbf"
+  ],
   "name": "Ivory Coast"
  },
  {
-  "adminLevel": 2,
   "code": "CK",
+  "enabled": false,
+  "extracts": [
+   "australia-oceania/cook-islands/cook-islands-latest.osm.pbf"
+  ],
   "name": "Cook Islands"
  },
  {
-  "adminLevel": 2,
   "code": "CL",
+  "enabled": false,
+  "extracts": [
+   "south-america/chile/chile-latest.osm.pbf"
+  ],
   "name": "Chile"
  },
  {
-  "adminLevel": 2,
   "code": "CM",
+  "enabled": false,
+  "extracts": [
+   "africa/cameroon/cameroon-latest.osm.pbf"
+  ],
   "name": "Cameroon"
  },
  {
-  "adminLevel": 2,
   "code": "CN",
+  "enabled": false,
+  "extracts": [
+   "asia/china/china-latest.osm.pbf"
+  ],
   "name": "China"
  },
  {
-  "adminLevel": 2,
   "code": "CO",
+  "enabled": false,
+  "extracts": [
+   "south-america/colombia/colombia-latest.osm.pbf"
+  ],
   "name": "Colombia"
  },
  {
-  "adminLevel": 2,
   "code": "CR",
+  "enabled": false,
+  "extracts": [
+   "central-america/costa-rica/costa-rica-latest.osm.pbf"
+  ],
   "name": "Costa Rica"
  },
  {
-  "adminLevel": 2,
   "code": "CU",
+  "enabled": false,
+  "extracts": [
+   "central-america/cuba/cuba-latest.osm.pbf"
+  ],
   "name": "Cuba"
  },
  {
-  "adminLevel": 2,
   "code": "CV",
+  "enabled": false,
+  "extracts": [
+   "africa/cape-verde/cape-verde-latest.osm.pbf"
+  ],
   "name": "Cape Verde"
  },
  {
-  "adminLevel": 3,
   "code": "CW",
+  "enabled": false,
+  "extracts": [],
   "name": "Curacao"
  },
  {
-  "adminLevel": 4,
   "code": "CX",
+  "enabled": false,
+  "extracts": [],
   "name": "Christmas Island"
  },
  {
-  "adminLevel": 2,
   "code": "CY",
+  "enabled": false,
+  "extracts": [
+   "europe/cyprus/cyprus-latest.osm.pbf"
+  ],
   "name": "Cyprus"
  },
  {
-  "adminLevel": 2,
   "code": "CZ",
+  "enabled": false,
+  "extracts": [
+   "europe/czech-republic/czech-republic-latest.osm.pbf"
+  ],
   "name": "Czechia"
  },
  {
-  "adminLevel": 2,
   "code": "DE",
+  "enabled": false,
+  "extracts": [
+   "europe/germany/germany-latest.osm.pbf"
+  ],
   "name": "Germany"
  },
  {
-  "adminLevel": 2,
   "code": "DJ",
+  "enabled": false,
+  "extracts": [
+   "africa/djibouti/djibouti-latest.osm.pbf"
+  ],
   "name": "Djibouti"
  },
  {
-  "adminLevel": 2,
   "code": "DK",
+  "enabled": false,
+  "extracts": [
+   "europe/denmark/denmark-latest.osm.pbf"
+  ],
   "name": "Denmark"
  },
  {
-  "adminLevel": 2,
   "code": "DM",
+  "enabled": false,
+  "extracts": [],
   "name": "Dominica"
  },
  {
-  "adminLevel": 2,
   "code": "DO",
+  "enabled": false,
+  "extracts": [
+   "central-america/haiti-and-domrep/haiti-and-domrep-latest.osm.pbf"
+  ],
   "name": "Dominican Republic"
  },
  {
-  "adminLevel": 2,
   "code": "DZ",
+  "enabled": false,
+  "extracts": [
+   "africa/algeria/algeria-latest.osm.pbf"
+  ],
   "name": "Algeria"
  },
  {
-  "adminLevel": 2,
   "code": "EC",
+  "enabled": false,
+  "extracts": [
+   "south-america/ecuador/ecuador-latest.osm.pbf"
+  ],
   "name": "Ecuador"
  },
  {
-  "adminLevel": 2,
   "code": "EE",
+  "enabled": false,
+  "extracts": [
+   "europe/estonia/estonia-latest.osm.pbf"
+  ],
   "name": "Estonia"
  },
  {
-  "adminLevel": 2,
   "code": "EG",
+  "enabled": false,
+  "extracts": [
+   "africa/egypt/egypt-latest.osm.pbf"
+  ],
   "name": "Egypt"
  },
  {
-  "adminLevel": 99,
   "code": "EH",
+  "enabled": false,
+  "extracts": [],
   "name": "Western Sahara"
  },
  {
-  "adminLevel": 2,
   "code": "ER",
+  "enabled": false,
+  "extracts": [
+   "africa/eritrea/eritrea-latest.osm.pbf"
+  ],
   "name": "Eritrea"
  },
  {
-  "adminLevel": 2,
   "code": "ES",
+  "enabled": false,
+  "extracts": [
+   "europe/spain/spain-latest.osm.pbf"
+  ],
   "name": "Spain"
  },
  {
-  "adminLevel": 2,
   "code": "ET",
+  "enabled": false,
+  "extracts": [
+   "africa/ethiopia/ethiopia-latest.osm.pbf"
+  ],
   "name": "Ethiopia"
  },
  {
-  "adminLevel": 2,
   "code": "FI",
+  "enabled": false,
+  "extracts": [
+   "europe/finland/finland-latest.osm.pbf"
+  ],
   "name": "Finland"
  },
  {
-  "adminLevel": 2,
   "code": "FJ",
+  "enabled": false,
+  "extracts": [
+   "australia-oceania/fiji/fiji-latest.osm.pbf"
+  ],
   "name": "Fiji"
  },
  {
-  "adminLevel": 2,
   "code": "FK",
+  "enabled": false,
+  "extracts": [],
   "name": "Falkland Islands"
  },
  {
-  "adminLevel": 2,
   "code": "FM",
+  "enabled": false,
+  "extracts": [
+   "australia-oceania/micronesia/micronesia-latest.osm.pbf"
+  ],
   "name": "Federated States of Micronesia"
  },
  {
-  "adminLevel": 2,
   "code": "FO",
+  "enabled": false,
+  "extracts": [
+   "europe/faroe-islands/faroe-islands-latest.osm.pbf"
+  ],
   "name": "Faroe Islands"
  },
  {
-  "adminLevel": 2,
   "code": "FR",
+  "enabled": false,
+  "extracts": [
+   "europe/france/france-latest.osm.pbf"
+  ],
   "name": "France"
  },
  {
-  "adminLevel": 2,
   "code": "GA",
+  "enabled": false,
+  "extracts": [
+   "africa/gabon/gabon-latest.osm.pbf"
+  ],
   "name": "Gabon"
  },
  {
-  "adminLevel": 2,
   "code": "GB",
+  "enabled": false,
+  "extracts": [
+   "europe/united-kingdom/united-kingdom-latest.osm.pbf"
+  ],
   "name": "United Kingdom"
  },
  {
-  "adminLevel": 2,
   "code": "GD",
+  "enabled": false,
+  "extracts": [],
   "name": "Grenada"
  },
  {
-  "adminLevel": 2,
   "code": "GE",
+  "enabled": false,
+  "extracts": [
+   "europe/georgia/georgia-latest.osm.pbf"
+  ],
   "name": "Georgia"
  },
  {
-  "adminLevel": 3,
   "code": "GF",
+  "enabled": false,
+  "extracts": [
+   "europe/france/guyane/guyane-latest.osm.pbf"
+  ],
   "name": "French Guiana"
  },
  {
-  "adminLevel": 2,
   "code": "GG",
+  "enabled": false,
+  "extracts": [],
   "name": "Guernsey"
  },
  {
-  "adminLevel": 2,
   "code": "GH",
+  "enabled": false,
+  "extracts": [
+   "africa/ghana/ghana-latest.osm.pbf"
+  ],
   "name": "Ghana"
  },
  {
-  "adminLevel": 2,
   "code": "GI",
+  "enabled": false,
+  "extracts": [],
   "name": "Gibraltar"
  },
  {
-  "adminLevel": 2,
   "code": "GL",
+  "enabled": false,
+  "extracts": [
+   "north-america/greenland/greenland-latest.osm.pbf"
+  ],
   "name": "Greenland"
  },
  {
-  "adminLevel": 2,
   "code": "GM",
+  "enabled": false,
+  "extracts": [
+   "africa/senegal-and-gambia/senegal-and-gambia-latest.osm.pbf"
+  ],
   "name": "The Gambia"
  },
  {
-  "adminLevel": 2,
   "code": "GN",
+  "enabled": false,
+  "extracts": [
+   "africa/guinea/guinea-latest.osm.pbf"
+  ],
   "name": "Guinea"
  },
  {
-  "adminLevel": 3,
   "code": "GP",
+  "enabled": false,
+  "extracts": [],
   "name": "Guadeloupe"
  },
  {
-  "adminLevel": 2,
   "code": "GQ",
+  "enabled": false,
+  "extracts": [
+   "africa/equatorial-guinea/equatorial-guinea-latest.osm.pbf"
+  ],
   "name": "Equatorial Guinea"
  },
  {
-  "adminLevel": 2,
   "code": "GR",
+  "enabled": false,
+  "extracts": [
+   "europe/greece/greece-latest.osm.pbf"
+  ],
   "name": "Greece"
  },
  {
-  "adminLevel": 2,
   "code": "GS",
+  "enabled": false,
+  "extracts": [],
   "name": "South Georgia and the South Sandwich Islands"
  },
  {
-  "adminLevel": 2,
   "code": "GT",
+  "enabled": false,
+  "extracts": [
+   "central-america/guatemala/guatemala-latest.osm.pbf"
+  ],
   "name": "Guatemala"
  },
  {
-  "adminLevel": 4,
   "code": "GU",
+  "enabled": false,
+  "extracts": [],
   "name": "Guam"
  },
  {
-  "adminLevel": 2,
   "code": "GW",
+  "enabled": false,
+  "extracts": [
+   "africa/guinea-bissau/guinea-bissau-latest.osm.pbf"
+  ],
   "name": "Guinea-Bissau"
  },
  {
-  "adminLevel": 2,
   "code": "GY",
+  "enabled": false,
+  "extracts": [
+   "south-america/guyana/guyana-latest.osm.pbf"
+  ],
   "name": "Guyana"
  },
  {
-  "adminLevel": 3,
   "code": "HK",
+  "enabled": false,
+  "extracts": [],
   "name": "Hong Kong"
  },
  {
-  "adminLevel": 4,
   "code": "HM",
+  "enabled": false,
+  "extracts": [],
   "name": "Heard Island and McDonald Islands"
  },
  {
-  "adminLevel": 2,
   "code": "HN",
+  "enabled": false,
+  "extracts": [
+   "central-america/honduras/honduras-latest.osm.pbf"
+  ],
   "name": "Honduras"
  },
  {
-  "adminLevel": 2,
   "code": "HR",
+  "enabled": false,
+  "extracts": [
+   "europe/croatia/croatia-latest.osm.pbf"
+  ],
   "name": "Croatia"
  },
  {
-  "adminLevel": 2,
   "code": "HT",
+  "enabled": false,
+  "extracts": [
+   "central-america/haiti-and-domrep/haiti-and-domrep-latest.osm.pbf"
+  ],
   "name": "Haiti"
  },
  {
-  "adminLevel": 2,
   "code": "HU",
+  "enabled": false,
+  "extracts": [
+   "europe/hungary/hungary-latest.osm.pbf"
+  ],
   "name": "Hungary"
  },
  {
-  "adminLevel": 2,
   "code": "ID",
+  "enabled": false,
+  "extracts": [
+   "asia/indonesia/indonesia-latest.osm.pbf"
+  ],
   "name": "Indonesia"
  },
  {
-  "adminLevel": 2,
   "code": "IE",
+  "enabled": false,
+  "extracts": [
+   "europe/ireland-and-northern-ireland/ireland-and-northern-ireland-latest.osm.pbf"
+  ],
   "name": "Ireland"
  },
  {
-  "adminLevel": 2,
   "code": "IL",
+  "enabled": false,
+  "extracts": [
+   "asia/israel-and-palestine/israel-and-palestine-latest.osm.pbf"
+  ],
   "name": "Israel"
  },
  {
-  "adminLevel": 2,
   "code": "IM",
+  "enabled": false,
+  "extracts": [],
   "name": "Isle of Man"
  },
  {
-  "adminLevel": 2,
   "code": "IN",
+  "enabled": false,
+  "extracts": [
+   "asia/india/india-latest.osm.pbf"
+  ],
   "name": "India"
  },
  {
-  "adminLevel": 2,
   "code": "IO",
+  "enabled": false,
+  "extracts": [],
   "name": "British Indian Ocean Territory"
  },
  {
-  "adminLevel": 2,
   "code": "IQ",
+  "enabled": false,
+  "extracts": [
+   "asia/iraq/iraq-latest.osm.pbf"
+  ],
   "name": "Iraq"
  },
  {
-  "adminLevel": 2,
   "code": "IR",
+  "enabled": false,
+  "extracts": [
+   "asia/iran/iran-latest.osm.pbf"
+  ],
   "name": "Iran"
  },
  {
-  "adminLevel": 2,
   "code": "IS",
+  "enabled": false,
+  "extracts": [
+   "europe/iceland/iceland-latest.osm.pbf"
+  ],
   "name": "Iceland"
  },
  {
-  "adminLevel": 2,
   "code": "IT",
+  "enabled": true,
+  "extracts": [
+   "europe/italy/italy-latest.osm.pbf"
+  ],
   "name": "Italy"
  },
  {
-  "adminLevel": 2,
   "code": "JE",
+  "enabled": false,
+  "extracts": [],
   "name": "Jersey"
  },
  {
-  "adminLevel": 2,
   "code": "JM",
+  "enabled": false,
+  "extracts": [
+   "central-america/jamaica/jamaica-latest.osm.pbf"
+  ],
   "name": "Jamaica"
  },
  {
-  "adminLevel": 2,
   "code": "JO",
+  "enabled": false,
+  "extracts": [
+   "asia/jordan/jordan-latest.osm.pbf"
+  ],
   "name": "Jordan"
  },
  {
-  "adminLevel": 2,
   "code": "JP",
+  "enabled": false,
+  "extracts": [
+   "asia/japan/japan-latest.osm.pbf"
+  ],
   "name": "Japan"
  },
  {
-  "adminLevel": 2,
   "code": "KE",
+  "enabled": false,
+  "extracts": [
+   "africa/kenya/kenya-latest.osm.pbf"
+  ],
   "name": "Kenya"
  },
  {
-  "adminLevel": 2,
   "code": "KG",
+  "enabled": false,
+  "extracts": [
+   "asia/kyrgyzstan/kyrgyzstan-latest.osm.pbf"
+  ],
   "name": "Kyrgyzstan"
  },
  {
-  "adminLevel": 2,
   "code": "KH",
+  "enabled": false,
+  "extracts": [
+   "asia/cambodia/cambodia-latest.osm.pbf"
+  ],
   "name": "Cambodia"
  },
  {
-  "adminLevel": 2,
   "code": "KI",
+  "enabled": false,
+  "extracts": [
+   "australia-oceania/kiribati/kiribati-latest.osm.pbf"
+  ],
   "name": "Kiribati"
  },
  {
-  "adminLevel": 2,
   "code": "KM",
+  "enabled": false,
+  "extracts": [],
   "name": "Comoros"
  },
  {
-  "adminLevel": 2,
   "code": "KN",
+  "enabled": false,
+  "extracts": [],
   "name": "Saint Kitts and Nevis"
  },
  {
-  "adminLevel": 2,
   "code": "KP",
+  "enabled": false,
+  "extracts": [
+   "asia/north-korea/north-korea-latest.osm.pbf"
+  ],
   "name": "North Korea"
  },
  {
-  "adminLevel": 2,
   "code": "KR",
+  "enabled": false,
+  "extracts": [
+   "asia/south-korea/south-korea-latest.osm.pbf"
+  ],
   "name": "South Korea"
  },
  {
-  "adminLevel": 2,
   "code": "KW",
+  "enabled": false,
+  "extracts": [
+   "asia/gcc-states/gcc-states-latest.osm.pbf"
+  ],
   "name": "Kuwait"
  },
  {
-  "adminLevel": 2,
   "code": "KY",
+  "enabled": false,
+  "extracts": [],
   "name": "Cayman Islands"
  },
  {
-  "adminLevel": 2,
   "code": "KZ",
+  "enabled": false,
+  "extracts": [
+   "asia/kazakhstan/kazakhstan-latest.osm.pbf"
+  ],
   "name": "Kazakhstan"
  },
  {
-  "adminLevel": 2,
   "code": "LA",
+  "enabled": false,
+  "extracts": [
+   "asia/laos/laos-latest.osm.pbf"
+  ],
   "name": "Laos"
  },
  {
-  "adminLevel": 2,
   "code": "LB",
+  "enabled": false,
+  "extracts": [
+   "asia/lebanon/lebanon-latest.osm.pbf"
+  ],
   "name": "Lebanon"
  },
  {
-  "adminLevel": 2,
   "code": "LC",
+  "enabled": false,
+  "extracts": [],
   "name": "Saint Lucia"
  },
  {
-  "adminLevel": 2,
   "code": "LI",
+  "enabled": false,
+  "extracts": [
+   "europe/liechtenstein/liechtenstein-latest.osm.pbf"
+  ],
   "name": "Liechtenstein"
  },
  {
-  "adminLevel": 2,
   "code": "LK",
+  "enabled": false,
+  "extracts": [
+   "asia/sri-lanka/sri-lanka-latest.osm.pbf"
+  ],
   "name": "Sri Lanka"
  },
  {
-  "adminLevel": 2,
   "code": "LR",
+  "enabled": false,
+  "extracts": [
+   "africa/liberia/liberia-latest.osm.pbf"
+  ],
   "name": "Liberia"
  },
  {
-  "adminLevel": 2,
   "code": "LS",
+  "enabled": false,
+  "extracts": [
+   "africa/lesotho/lesotho-latest.osm.pbf"
+  ],
   "name": "Lesotho"
  },
  {
-  "adminLevel": 2,
   "code": "LT",
+  "enabled": false,
+  "extracts": [
+   "europe/lithuania/lithuania-latest.osm.pbf"
+  ],
   "name": "Lithuania"
  },
  {
-  "adminLevel": 2,
   "code": "LU",
+  "enabled": false,
+  "extracts": [
+   "europe/luxembourg/luxembourg-latest.osm.pbf"
+  ],
   "name": "Luxembourg"
  },
  {
-  "adminLevel": 2,
   "code": "LV",
+  "enabled": false,
+  "extracts": [
+   "europe/latvia/latvia-latest.osm.pbf"
+  ],
   "name": "Latvia"
  },
  {
-  "adminLevel": 2,
   "code": "LY",
+  "enabled": false,
+  "extracts": [
+   "africa/libya/libya-latest.osm.pbf"
+  ],
   "name": "Libya"
  },
  {
-  "adminLevel": 2,
   "code": "MA",
+  "enabled": false,
+  "extracts": [
+   "africa/morocco/morocco-latest.osm.pbf"
+  ],
   "name": "Morocco"
  },
  {
-  "adminLevel": 2,
   "code": "MC",
+  "enabled": false,
+  "extracts": [
+   "europe/monaco/monaco-latest.osm.pbf"
+  ],
   "name": "Monaco"
  },
  {
-  "adminLevel": 2,
   "code": "MD",
+  "enabled": false,
+  "extracts": [
+   "europe/moldova/moldova-latest.osm.pbf"
+  ],
   "name": "Moldova"
  },
  {
-  "adminLevel": 2,
   "code": "ME",
+  "enabled": false,
+  "extracts": [
+   "europe/montenegro/montenegro-latest.osm.pbf"
+  ],
   "name": "Montenegro"
  },
  {
-  "adminLevel": 3,
   "code": "MF",
+  "enabled": false,
+  "extracts": [],
   "name": "Saint Martin"
  },
  {
-  "adminLevel": 2,
   "code": "MG",
+  "enabled": false,
+  "extracts": [
+   "africa/madagascar/madagascar-latest.osm.pbf"
+  ],
   "name": "Madagascar"
  },
  {
-  "adminLevel": 2,
   "code": "MH",
+  "enabled": false,
+  "extracts": [
+   "australia-oceania/marshall-islands/marshall-islands-latest.osm.pbf"
+  ],
   "name": "Marshall Islands"
  },
  {
-  "adminLevel": 2,
   "code": "MK",
+  "enabled": false,
+  "extracts": [
+   "europe/macedonia/macedonia-latest.osm.pbf"
+  ],
   "name": "North Macedonia"
  },
  {
-  "adminLevel": 2,
   "code": "ML",
+  "enabled": false,
+  "extracts": [
+   "africa/mali/mali-latest.osm.pbf"
+  ],
   "name": "Mali"
  },
  {
-  "adminLevel": 2,
   "code": "MM",
+  "enabled": false,
+  "extracts": [
+   "asia/myanmar/myanmar-latest.osm.pbf"
+  ],
   "name": "Myanmar"
  },
  {
-  "adminLevel": 2,
   "code": "MN",
+  "enabled": false,
+  "extracts": [
+   "asia/mongolia/mongolia-latest.osm.pbf"
+  ],
   "name": "Mongolia"
  },
  {
-  "adminLevel": 3,
   "code": "MO",
+  "enabled": false,
+  "extracts": [],
   "name": "Macau"
  },
  {
-  "adminLevel": 4,
   "code": "MP",
+  "enabled": false,
+  "extracts": [],
   "name": "Northern Mariana Islands"
  },
  {
-  "adminLevel": 3,
   "code": "MQ",
+  "enabled": false,
+  "extracts": [],
   "name": "Martinique"
  },
  {
-  "adminLevel": 2,
   "code": "MR",
+  "enabled": false,
+  "extracts": [
+   "africa/mauritania/mauritania-latest.osm.pbf"
+  ],
   "name": "Mauritania"
  },
  {
-  "adminLevel": 2,
   "code": "MS",
+  "enabled": false,
+  "extracts": [],
   "name": "Montserrat"
  },
  {
-  "adminLevel": 2,
   "code": "MT",
+  "enabled": false,
+  "extracts": [
+   "europe/malta/malta-latest.osm.pbf"
+  ],
   "name": "Malta"
  },
  {
-  "adminLevel": 2,
   "code": "MU",
+  "enabled": false,
+  "extracts": [
+   "africa/mauritius/mauritius-latest.osm.pbf"
+  ],
   "name": "Mauritius"
  },
  {
-  "adminLevel": 2,
   "code": "MV",
+  "enabled": false,
+  "extracts": [
+   "asia/maldives/maldives-latest.osm.pbf"
+  ],
   "name": "Maldives"
  },
  {
-  "adminLevel": 2,
   "code": "MW",
+  "enabled": false,
+  "extracts": [
+   "africa/malawi/malawi-latest.osm.pbf"
+  ],
   "name": "Malawi"
  },
  {
-  "adminLevel": 2,
   "code": "MX",
+  "enabled": false,
+  "extracts": [
+   "north-america/mexico/mexico-latest.osm.pbf"
+  ],
   "name": "Mexico"
  },
  {
-  "adminLevel": 2,
   "code": "MY",
+  "enabled": false,
+  "extracts": [
+   "asia/malaysia-singapore-brunei/malaysia-singapore-brunei-latest.osm.pbf"
+  ],
   "name": "Malaysia"
  },
  {
-  "adminLevel": 2,
   "code": "MZ",
+  "enabled": false,
+  "extracts": [
+   "africa/mozambique/mozambique-latest.osm.pbf"
+  ],
   "name": "Mozambique"
  },
  {
-  "adminLevel": 2,
   "code": "NA",
+  "enabled": false,
+  "extracts": [
+   "africa/namibia/namibia-latest.osm.pbf"
+  ],
   "name": "Namibia"
  },
  {
-  "adminLevel": 3,
   "code": "NC",
+  "enabled": false,
+  "extracts": [
+   "australia-oceania/new-caledonia/new-caledonia-latest.osm.pbf"
+  ],
   "name": "New Caledonia"
  },
  {
-  "adminLevel": 2,
   "code": "NE",
+  "enabled": false,
+  "extracts": [
+   "africa/niger/niger-latest.osm.pbf"
+  ],
   "name": "Niger"
  },
  {
-  "adminLevel": 4,
   "code": "NF",
+  "enabled": false,
+  "extracts": [],
   "name": "Norfolk Island"
  },
  {
-  "adminLevel": 2,
   "code": "NG",
+  "enabled": false,
+  "extracts": [
+   "africa/nigeria/nigeria-latest.osm.pbf"
+  ],
   "name": "Nigeria"
  },
  {
-  "adminLevel": 2,
   "code": "NI",
+  "enabled": false,
+  "extracts": [
+   "central-america/nicaragua/nicaragua-latest.osm.pbf"
+  ],
   "name": "Nicaragua"
  },
  {
-  "adminLevel": 2,
   "code": "NL",
+  "enabled": false,
+  "extracts": [
+   "europe/netherlands/netherlands-latest.osm.pbf"
+  ],
   "name": "Netherlands"
  },
  {
-  "adminLevel": 2,
   "code": "NO",
+  "enabled": false,
+  "extracts": [
+   "europe/norway/norway-latest.osm.pbf"
+  ],
   "name": "Norway"
  },
  {
-  "adminLevel": 2,
   "code": "NP",
+  "enabled": false,
+  "extracts": [
+   "asia/nepal/nepal-latest.osm.pbf"
+  ],
   "name": "Nepal"
  },
  {
-  "adminLevel": 2,
   "code": "NR",
+  "enabled": false,
+  "extracts": [
+   "australia-oceania/nauru/nauru-latest.osm.pbf"
+  ],
   "name": "Nauru"
  },
  {
-  "adminLevel": 2,
   "code": "NU",
+  "enabled": false,
+  "extracts": [
+   "australia-oceania/niue/niue-latest.osm.pbf"
+  ],
   "name": "Niue"
  },
  {
-  "adminLevel": 2,
   "code": "NZ",
+  "enabled": false,
+  "extracts": [
+   "australia-oceania/new-zealand/new-zealand-latest.osm.pbf"
+  ],
   "name": "New Zealand"
  },
  {
-  "adminLevel": 2,
   "code": "OM",
+  "enabled": false,
+  "extracts": [
+   "asia/gcc-states/gcc-states-latest.osm.pbf"
+  ],
   "name": "Oman"
  },
  {
-  "adminLevel": 2,
   "code": "PA",
+  "enabled": false,
+  "extracts": [
+   "central-america/panama/panama-latest.osm.pbf"
+  ],
   "name": "Panama"
  },
  {
-  "adminLevel": 2,
   "code": "PE",
+  "enabled": false,
+  "extracts": [
+   "south-america/peru/peru-latest.osm.pbf"
+  ],
   "name": "Peru"
  },
  {
-  "adminLevel": 3,
   "code": "PF",
+  "enabled": false,
+  "extracts": [
+   "australia-oceania/ile-de-clipperton/ile-de-clipperton-latest.osm.pbf",
+   "australia-oceania/polynesie-francaise/polynesie-francaise-latest.osm.pbf"
+  ],
   "name": "French Polynesia"
  },
  {
-  "adminLevel": 2,
   "code": "PG",
+  "enabled": false,
+  "extracts": [
+   "australia-oceania/papua-new-guinea/papua-new-guinea-latest.osm.pbf"
+  ],
   "name": "Papua New Guinea"
  },
  {
-  "adminLevel": 2,
   "code": "PH",
+  "enabled": false,
+  "extracts": [
+   "asia/philippines/philippines-latest.osm.pbf"
+  ],
   "name": "Philippines"
  },
  {
-  "adminLevel": 2,
   "code": "PK",
+  "enabled": false,
+  "extracts": [
+   "asia/pakistan/pakistan-latest.osm.pbf"
+  ],
   "name": "Pakistan"
  },
  {
-  "adminLevel": 2,
   "code": "PL",
+  "enabled": false,
+  "extracts": [
+   "europe/poland/poland-latest.osm.pbf"
+  ],
   "name": "Poland"
  },
  {
-  "adminLevel": 3,
   "code": "PM",
+  "enabled": false,
+  "extracts": [],
   "name": "Saint Pierre and Miquelon"
  },
  {
-  "adminLevel": 2,
   "code": "PN",
+  "enabled": false,
+  "extracts": [
+   "australia-oceania/pitcairn-islands/pitcairn-islands-latest.osm.pbf"
+  ],
   "name": "Pitcairn Islands"
  },
  {
-  "adminLevel": 4,
   "code": "PR",
+  "enabled": false,
+  "extracts": [
+   "north-america/us/puerto-rico/puerto-rico-latest.osm.pbf"
+  ],
   "name": "Puerto Rico"
  },
  {
-  "adminLevel": 2,
+  "code": "PS",
+  "enabled": false,
+  "extracts": [
+   "asia/israel-and-palestine/israel-and-palestine-latest.osm.pbf"
+  ],
+  "name": "PS"
+ },
+ {
   "code": "PT",
+  "enabled": false,
+  "extracts": [
+   "europe/portugal/portugal-latest.osm.pbf"
+  ],
   "name": "Portugal"
  },
  {
-  "adminLevel": 2,
   "code": "PW",
+  "enabled": false,
+  "extracts": [
+   "australia-oceania/palau/palau-latest.osm.pbf"
+  ],
   "name": "Palau"
  },
  {
-  "adminLevel": 2,
   "code": "PY",
+  "enabled": false,
+  "extracts": [
+   "south-america/paraguay/paraguay-latest.osm.pbf"
+  ],
   "name": "Paraguay"
  },
  {
-  "adminLevel": 2,
   "code": "QA",
+  "enabled": false,
+  "extracts": [
+   "asia/gcc-states/gcc-states-latest.osm.pbf"
+  ],
   "name": "Qatar"
  },
  {
-  "adminLevel": 3,
   "code": "RE",
+  "enabled": false,
+  "extracts": [],
   "name": "Réunion"
  },
  {
-  "adminLevel": 2,
   "code": "RO",
+  "enabled": false,
+  "extracts": [
+   "europe/romania/romania-latest.osm.pbf"
+  ],
   "name": "Romania"
  },
  {
-  "adminLevel": 2,
   "code": "RS",
+  "enabled": false,
+  "extracts": [
+   "europe/serbia/serbia-latest.osm.pbf"
+  ],
   "name": "Serbia"
  },
  {
-  "adminLevel": 2,
   "code": "RU",
+  "enabled": false,
+  "extracts": [
+   "russia/russia-latest.osm.pbf"
+  ],
   "name": "Russia"
  },
  {
-  "adminLevel": 2,
   "code": "RW",
+  "enabled": false,
+  "extracts": [
+   "africa/rwanda/rwanda-latest.osm.pbf"
+  ],
   "name": "Rwanda"
  },
  {
-  "adminLevel": 2,
   "code": "SA",
+  "enabled": false,
+  "extracts": [],
   "name": "Saudi Arabia"
  },
  {
-  "adminLevel": 2,
   "code": "SB",
+  "enabled": false,
+  "extracts": [
+   "australia-oceania/solomon-islands/solomon-islands-latest.osm.pbf"
+  ],
   "name": "Solomon Islands"
  },
  {
-  "adminLevel": 2,
   "code": "SC",
+  "enabled": false,
+  "extracts": [
+   "africa/seychelles/seychelles-latest.osm.pbf"
+  ],
   "name": "Seychelles"
  },
  {
-  "adminLevel": 2,
   "code": "SD",
+  "enabled": false,
+  "extracts": [
+   "africa/sudan/sudan-latest.osm.pbf"
+  ],
   "name": "Sudan"
  },
  {
-  "adminLevel": 2,
   "code": "SE",
+  "enabled": false,
+  "extracts": [
+   "europe/sweden/sweden-latest.osm.pbf"
+  ],
   "name": "Sweden"
  },
  {
-  "adminLevel": 2,
   "code": "SG",
+  "enabled": false,
+  "extracts": [
+   "asia/malaysia-singapore-brunei/malaysia-singapore-brunei-latest.osm.pbf"
+  ],
   "name": "Singapore"
  },
  {
-  "adminLevel": 2,
   "code": "SH",
+  "enabled": false,
+  "extracts": [
+   "africa/saint-helena-ascension-and-tristan-da-cunha/saint-helena-ascension-and-tristan-da-cunha-latest.osm.pbf"
+  ],
   "name": "Saint Helena, Ascension and Tristan da Cunha"
  },
  {
-  "adminLevel": 2,
   "code": "SI",
+  "enabled": false,
+  "extracts": [
+   "europe/slovenia/slovenia-latest.osm.pbf"
+  ],
   "name": "Slovenia"
  },
  {
-  "adminLevel": 2,
   "code": "SK",
+  "enabled": false,
+  "extracts": [
+   "europe/slovakia/slovakia-latest.osm.pbf"
+  ],
   "name": "Slovakia"
  },
  {
-  "adminLevel": 2,
   "code": "SL",
+  "enabled": false,
+  "extracts": [
+   "africa/sierra-leone/sierra-leone-latest.osm.pbf"
+  ],
   "name": "Sierra Leone"
  },
  {
-  "adminLevel": 2,
   "code": "SM",
+  "enabled": false,
+  "extracts": [
+   "europe/italy/italy-latest.osm.pbf"
+  ],
   "name": "San Marino"
  },
  {
-  "adminLevel": 2,
   "code": "SN",
+  "enabled": false,
+  "extracts": [
+   "africa/senegal-and-gambia/senegal-and-gambia-latest.osm.pbf"
+  ],
   "name": "Senegal"
  },
  {
-  "adminLevel": 2,
   "code": "SO",
+  "enabled": false,
+  "extracts": [
+   "africa/somalia/somalia-latest.osm.pbf"
+  ],
   "name": "Somalia"
  },
  {
-  "adminLevel": 2,
   "code": "SR",
+  "enabled": false,
+  "extracts": [
+   "south-america/suriname/suriname-latest.osm.pbf"
+  ],
   "name": "Suriname"
  },
  {
-  "adminLevel": 2,
   "code": "SS",
+  "enabled": false,
+  "extracts": [
+   "africa/south-sudan/south-sudan-latest.osm.pbf"
+  ],
   "name": "South Sudan"
  },
  {
-  "adminLevel": 2,
   "code": "ST",
+  "enabled": false,
+  "extracts": [
+   "africa/sao-tome-and-principe/sao-tome-and-principe-latest.osm.pbf"
+  ],
   "name": "São Tomé and Príncipe"
  },
  {
-  "adminLevel": 2,
   "code": "SV",
+  "enabled": false,
+  "extracts": [
+   "central-america/el-salvador/el-salvador-latest.osm.pbf"
+  ],
   "name": "El Salvador"
  },
  {
-  "adminLevel": 3,
   "code": "SX",
+  "enabled": false,
+  "extracts": [],
   "name": "Sint Maarten"
  },
  {
-  "adminLevel": 2,
   "code": "SY",
+  "enabled": false,
+  "extracts": [
+   "asia/syria/syria-latest.osm.pbf"
+  ],
   "name": "Syria"
  },
  {
-  "adminLevel": 2,
   "code": "SZ",
+  "enabled": false,
+  "extracts": [
+   "africa/swaziland/swaziland-latest.osm.pbf"
+  ],
   "name": "Eswatini"
  },
  {
-  "adminLevel": 2,
   "code": "TC",
+  "enabled": false,
+  "extracts": [],
   "name": "Turks and Caicos Islands"
  },
  {
-  "adminLevel": 2,
   "code": "TD",
+  "enabled": false,
+  "extracts": [
+   "africa/chad/chad-latest.osm.pbf"
+  ],
   "name": "Chad"
  },
  {
-  "adminLevel": 3,
   "code": "TF",
+  "enabled": false,
+  "extracts": [],
   "name": "French Southern and Antarctic Lands"
  },
  {
-  "adminLevel": 2,
   "code": "TG",
+  "enabled": false,
+  "extracts": [
+   "africa/togo/togo-latest.osm.pbf"
+  ],
   "name": "Togo"
  },
  {
-  "adminLevel": 2,
   "code": "TH",
+  "enabled": false,
+  "extracts": [
+   "asia/thailand/thailand-latest.osm.pbf"
+  ],
   "name": "Thailand"
  },
  {
-  "adminLevel": 2,
   "code": "TJ",
+  "enabled": false,
+  "extracts": [
+   "asia/tajikistan/tajikistan-latest.osm.pbf"
+  ],
   "name": "Tajikistan"
  },
  {
-  "adminLevel": 2,
   "code": "TK",
+  "enabled": false,
+  "extracts": [
+   "australia-oceania/tokelau/tokelau-latest.osm.pbf"
+  ],
   "name": "Tokelau"
  },
  {
-  "adminLevel": 2,
   "code": "TL",
+  "enabled": false,
+  "extracts": [
+   "asia/east-timor/east-timor-latest.osm.pbf"
+  ],
   "name": "East Timor"
  },
  {
-  "adminLevel": 2,
   "code": "TM",
+  "enabled": false,
+  "extracts": [
+   "asia/turkmenistan/turkmenistan-latest.osm.pbf"
+  ],
   "name": "Turkmenistan"
  },
  {
-  "adminLevel": 2,
   "code": "TN",
+  "enabled": false,
+  "extracts": [
+   "africa/tunisia/tunisia-latest.osm.pbf"
+  ],
   "name": "Tunisia"
  },
  {
-  "adminLevel": 2,
   "code": "TO",
+  "enabled": false,
+  "extracts": [
+   "australia-oceania/tonga/tonga-latest.osm.pbf"
+  ],
   "name": "Tonga"
  },
  {
-  "adminLevel": 2,
   "code": "TR",
+  "enabled": false,
+  "extracts": [
+   "europe/turkey/turkey-latest.osm.pbf"
+  ],
   "name": "Turkey"
  },
  {
-  "adminLevel": 2,
   "code": "TT",
+  "enabled": false,
+  "extracts": [],
   "name": "Trinidad and Tobago"
  },
  {
-  "adminLevel": 2,
   "code": "TV",
+  "enabled": false,
+  "extracts": [
+   "australia-oceania/tuvalu/tuvalu-latest.osm.pbf"
+  ],
   "name": "Tuvalu"
  },
  {
-  "adminLevel": 2,
   "code": "TW",
+  "enabled": false,
+  "extracts": [
+   "asia/taiwan/taiwan-latest.osm.pbf"
+  ],
   "name": "Taiwan"
  },
  {
-  "adminLevel": 2,
   "code": "TZ",
+  "enabled": false,
+  "extracts": [
+   "africa/tanzania/tanzania-latest.osm.pbf"
+  ],
   "name": "Tanzania"
  },
  {
-  "adminLevel": 2,
   "code": "UA",
+  "enabled": false,
+  "extracts": [
+   "europe/ukraine/ukraine-latest.osm.pbf"
+  ],
   "name": "Ukraine"
  },
  {
-  "adminLevel": 2,
   "code": "UG",
+  "enabled": false,
+  "extracts": [
+   "africa/uganda/uganda-latest.osm.pbf"
+  ],
   "name": "Uganda"
  },
  {
-  "adminLevel": 2,
   "code": "US",
+  "enabled": false,
+  "extracts": [
+   "north-america/us/us-latest.osm.pbf"
+  ],
   "name": "United States"
  },
  {
-  "adminLevel": 2,
   "code": "UY",
+  "enabled": false,
+  "extracts": [
+   "south-america/uruguay/uruguay-latest.osm.pbf"
+  ],
   "name": "Uruguay"
  },
  {
-  "adminLevel": 2,
   "code": "UZ",
+  "enabled": false,
+  "extracts": [
+   "asia/uzbekistan/uzbekistan-latest.osm.pbf"
+  ],
   "name": "Uzbekistan"
  },
  {
-  "adminLevel": 2,
   "code": "VA",
+  "enabled": false,
+  "extracts": [
+   "europe/italy/italy-latest.osm.pbf"
+  ],
   "name": "Vatican City"
  },
  {
-  "adminLevel": 2,
   "code": "VC",
+  "enabled": false,
+  "extracts": [],
   "name": "Saint Vincent and the Grenadines"
  },
  {
-  "adminLevel": 2,
   "code": "VE",
+  "enabled": false,
+  "extracts": [
+   "south-america/venezuela/venezuela-latest.osm.pbf"
+  ],
   "name": "Venezuela"
  },
  {
-  "adminLevel": 2,
   "code": "VG",
+  "enabled": false,
+  "extracts": [],
   "name": "British Virgin Islands"
  },
  {
-  "adminLevel": 4,
   "code": "VI",
+  "enabled": false,
+  "extracts": [
+   "north-america/us/us-virgin-islands/us-virgin-islands-latest.osm.pbf"
+  ],
   "name": "United States Virgin Islands"
  },
  {
-  "adminLevel": 2,
   "code": "VN",
+  "enabled": false,
+  "extracts": [
+   "asia/vietnam/vietnam-latest.osm.pbf"
+  ],
   "name": "Vietnam"
  },
  {
-  "adminLevel": 2,
   "code": "VU",
+  "enabled": false,
+  "extracts": [
+   "australia-oceania/vanuatu/vanuatu-latest.osm.pbf"
+  ],
   "name": "Vanuatu"
  },
  {
-  "adminLevel": 3,
   "code": "WF",
+  "enabled": false,
+  "extracts": [
+   "australia-oceania/wallis-et-futuna/wallis-et-futuna-latest.osm.pbf"
+  ],
   "name": "Wallis and Futuna"
  },
  {
-  "adminLevel": 2,
   "code": "WS",
+  "enabled": false,
+  "extracts": [
+   "australia-oceania/samoa/samoa-latest.osm.pbf"
+  ],
   "name": "Samoa"
  },
  {
-  "adminLevel": 2,
   "code": "XK",
+  "enabled": false,
+  "extracts": [],
   "name": "Kosovo"
  },
  {
-  "adminLevel": 2,
   "code": "YE",
+  "enabled": false,
+  "extracts": [
+   "asia/yemen/yemen-latest.osm.pbf"
+  ],
   "name": "Yemen"
  },
  {
-  "adminLevel": 3,
   "code": "YT",
+  "enabled": false,
+  "extracts": [],
   "name": "Mayotte"
  },
  {
-  "adminLevel": 2,
   "code": "ZA",
+  "enabled": false,
+  "extracts": [
+   "africa/south-africa/south-africa-latest.osm.pbf"
+  ],
   "name": "South Africa"
  },
  {
-  "adminLevel": 2,
   "code": "ZM",
+  "enabled": false,
+  "extracts": [
+   "africa/zambia/zambia-latest.osm.pbf"
+  ],
   "name": "Zambia"
  },
  {
-  "adminLevel": 2,
   "code": "ZW",
+  "enabled": false,
+  "extracts": [
+   "africa/zimbabwe/zimbabwe-latest.osm.pbf"
+  ],
   "name": "Zimbabwe"
  }
 ]

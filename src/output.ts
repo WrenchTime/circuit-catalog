@@ -1,14 +1,21 @@
 // Writes the published files. Every file is a pure function of the venues, with
 // keys and lists sorted, so an unchanged month produces byte-identical output.
+// Layout (format version 2): one self-contained folder per country plus the
+// central countries.json; see README, "Files".
 
 import { createHash } from "node:crypto";
 import type { Venue } from "./venues.ts";
 
-export const FORMAT_VERSION = 1;
+export const FORMAT_VERSION = 2;
 /** Tile edge in whole degrees; see README, "Grid". */
 export const TILE_DEG = 1;
-/** A name shard is closed once it passes this size. */
-export const NAME_SHARD_BYTES = 1_000_000;
+
+// The derived database's own notice beside OpenStreetMap's: whoever
+// redistributes the catalog keeps both, as the ODbL requires.
+export const ATTRIBUTION =
+  "Circuit catalog © WrenchTime by MNCS Technologies. Contains data © OpenStreetMap contributors, available under the Open Database License 1.0.";
+export const LICENSE = { license: "ODbL-1.0", licenseUrl: "https://www.openstreetmap.org/copyright" };
+export const NAME_FIELDS = ["id", "name", "kind", "lat", "lon"];
 
 /** Tile name from a coordinate: the south-west corner in whole degrees, "lat_lon". */
 export function tileName(lat: number, lon: number): string {
@@ -42,6 +49,7 @@ export function linesJSON(head: Record<string, unknown>, key: string, items: unk
 }
 
 export const hash = (text: string) => createHash("sha256").update(text).digest("hex").slice(0, 16);
+const prettyJSON = (v: unknown) => JSON.stringify(sortKeys(v), null, 1) + "\n";
 
 const byId = (a: { id: string }, b: { id: string }) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
 
@@ -49,8 +57,12 @@ export interface Files {
   [path: string]: string;
 }
 
-/** All published files except index.json's build date, which the caller decides. */
-export function buildFiles(venues: Venue[]): { files: Files; index: Record<string, unknown> } {
+/**
+ * One country's folder: `<code>/tiles/*.json`, `<code>/names.json` and the
+ * content of `<code>/index.json` without its build date, which the caller
+ * decides by comparing with the published one.
+ */
+export function countryFiles(code: string, venues: Venue[]): { files: Files; index: Record<string, unknown> } {
   const files: Files = {};
   const tiles = new Map<string, Venue[]>();
   for (const v of venues) {
@@ -60,58 +72,78 @@ export function buildFiles(venues: Venue[]): { files: Files; index: Record<strin
   }
 
   const tileIndex: Record<string, { venues: number; hash: string; bytes: number }> = {};
-  const countries: Record<string, string[]> = {};
   for (const [t, list] of [...tiles.entries()].sort()) {
     list.sort(byId);
     const text = linesJSON({ formatVersion: FORMAT_VERSION, tile: t }, "venues", list);
-    files[`tiles/${t}.json`] = text;
+    files[`${code}/tiles/${t}.json`] = text;
     tileIndex[t] = { venues: list.length, hash: hash(text), bytes: Buffer.byteLength(text) };
-    for (const c of new Set(list.map((v) => v.country))) (countries[c] ??= []).push(t);
   }
-  for (const c of Object.keys(countries)) countries[c].sort();
 
-  // Name index: named venues only, countries kept whole inside one shard.
-  const named = venues.filter((v) => v.name).sort((a, b) => (a.country < b.country ? -1 : a.country > b.country ? 1 : byId(a, b)));
-  const rows = named.map((v) => [v.id, v.name, v.kind, v.country, v.center[0], v.center[1]]);
-  const shards: unknown[][][] = [];
-  let current: unknown[][] = [];
-  let size = 0;
-  for (let i = 0; i < rows.length; i++) {
-    const startsCountry = i === 0 || named[i].country !== named[i - 1].country;
-    if (startsCountry && size > NAME_SHARD_BYTES) {
-      shards.push(current);
-      current = [];
-      size = 0;
-    }
-    current.push(rows[i]);
-    size += stable(rows[i]).length + 2;
-  }
-  if (current.length > 0 || shards.length === 0) shards.push(current);
-  const nameIndex = shards.map((shard, i) => {
-    const path = `names/${i}.json`;
-    const text = linesJSON({ formatVersion: FORMAT_VERSION, fields: ["id", "name", "kind", "country", "lat", "lon"] }, "venues", shard);
-    files[path] = text;
-    const cs = [...new Set(shard.map((r) => r[3] as string))].sort();
-    return { path, hash: hash(text), venues: shard.length, countries: cs };
-  });
+  const rows = venues
+    .filter((v) => v.name)
+    .sort(byId)
+    .map((v) => [v.id, v.name, v.kind, v.center[0], v.center[1]]);
+  const names = linesJSON({ formatVersion: FORMAT_VERSION, fields: NAME_FIELDS }, "venues", rows);
+  files[`${code}/names.json`] = names;
 
   const index = {
     formatVersion: FORMAT_VERSION,
-    // The derived database's own notice beside OpenStreetMap's: whoever
-    // redistributes the catalog keeps both, as the ODbL requires.
-    attribution:
-      "Circuit catalog © WrenchTime by MNCS Technologies. Contains data © OpenStreetMap contributors, available under the Open Database License 1.0.",
-    license: "ODbL-1.0",
-    licenseUrl: "https://www.openstreetmap.org/copyright",
+    country: code,
+    attribution: ATTRIBUTION,
+    ...LICENSE,
     tileDegrees: TILE_DEG,
     venues: venues.length,
+    bbox: venuesBBox(venues),
     tiles: tileIndex,
-    countries,
-    names: nameIndex,
+    names: { hash: hash(names), bytes: Buffer.byteLength(names), venues: rows.length },
   };
   return { files, index };
 }
 
-export function indexText(index: Record<string, unknown>, buildDate: string): string {
-  return JSON.stringify(sortKeys({ ...index, buildDate }), null, 1) + "\n";
+/**
+ * The text of a country's index.json. Its build date moves only when some
+ * other content changed: `previous` is the published text, if any.
+ */
+export function indexText(index: Record<string, unknown>, previous: string | undefined, today: string): string {
+  if (previous) {
+    try {
+      const { buildDate, ...rest } = JSON.parse(previous);
+      if (stable(rest) === stable(index)) return prettyJSON({ ...index, buildDate });
+    } catch {
+      // A broken published file is simply replaced.
+    }
+  }
+  return prettyJSON({ ...index, buildDate: today });
+}
+
+/** The bounding box of a country's venues, microdegrees, or null when it has none. */
+export function venuesBBox(venues: Venue[]): [number, number, number, number] | null {
+  if (venues.length === 0) return null;
+  const b: [number, number, number, number] = [Infinity, Infinity, -Infinity, -Infinity];
+  for (const v of venues) {
+    b[0] = Math.min(b[0], v.bbox[0]);
+    b[1] = Math.min(b[1], v.bbox[1]);
+    b[2] = Math.max(b[2], v.bbox[2]);
+    b[3] = Math.max(b[3], v.bbox[3]);
+  }
+  return b;
+}
+
+export interface CountryEntry {
+  code: string;
+  bbox: [number, number, number, number] | null;
+  venues: number;
+  buildDate: string;
+  hash: string;
+}
+
+/** countries.json: no date of its own, so it changes only when a country did. */
+export function countriesText(entries: CountryEntry[]): string {
+  return prettyJSON({
+    formatVersion: FORMAT_VERSION,
+    attribution: ATTRIBUTION,
+    ...LICENSE,
+    tileDegrees: TILE_DEG,
+    countries: [...entries].sort((a, b) => (a.code < b.code ? -1 : 1)),
+  });
 }

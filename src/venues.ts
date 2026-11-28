@@ -1,5 +1,8 @@
-// Turns one Overpass response into venues. Everything here is pure, so it can
-// be tested without the network and gives the same output for the same input.
+// Turns OSM elements into venues. The input is the element shape of an
+// Overpass JSON answer (ways carry `nodes` and `geometry`, relation members
+// carry their way's `geometry`), which src/opl.ts rebuilds from osmium's
+// output. Everything here is pure, so it can be tested without the network and
+// gives the same output for the same input.
 
 import {
   type LatLon,
@@ -12,7 +15,17 @@ import {
   simplify,
   toE6,
 } from "./geo.ts";
-import { START_FINISH_VALUES } from "./overpass.ts";
+
+/** Start/finish values verified on taginfo (2026-11-28) and their meaning. */
+export const START_FINISH_VALUES: Record<string, "start-finish" | "start" | "finish"> = {
+  "start-finish": "start-finish",
+  "start/finish": "start-finish",
+  "start;finish": "start-finish",
+  "start-finish;start": "start-finish",
+  start: "start",
+  startline: "start",
+  finish: "finish",
+};
 
 /**
  * Ways closer than this are one venue. Measured on Italy: the pieces of one
@@ -134,7 +147,7 @@ function ringAreaM2(ring: LatLon[]): number {
 const toPoints = (geometry: Array<{ lat: number; lon: number } | null>): LatLon[] =>
   geometry.filter((g): g is { lat: number; lon: number } => g != null).map((g) => [g.lat, g.lon]);
 
-/** Splits an Overpass response into the pieces grouping needs. */
+/** Splits the elements into the pieces grouping needs. */
 export function parseRegion(json: { elements: any[] }): Region {
   const ways = new Map<number, RawWay>();
   const areas = new Map<string, RawArea>();

@@ -1,168 +1,197 @@
-// Entry point. `build` fetches countries from Overpass and rewrites the
-// published files; `countries` refreshes regions.json. See README.
+// Entry point. See README, "Running locally".
+//   build --countries IT[,SM]   download the extracts, filter them with osmium, write the country folders
+//   build --from-cache ...      the same from the Overpass answers cached in .cache/raw (no osmium),
+//                               with boundaries from .cache/raw/boundaries/ when present
+//   index                       rewrite countries.json from the country folders
+//   plan [--countries ...]      the workflow's job matrix as JSON
+//   regions                     refresh regions.json from Geofabrik's index
 
-import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync, appendFileSync } from "node:fs";
-import { dirname, join } from "node:path";
+import { appendFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { dirname, join, resolve } from "node:path";
 import { parseArgs } from "node:util";
-import { COUNTRIES_QUERY, overpass, regionQuery } from "./overpass.ts";
-import { buildFiles, indexText, sortKeys, stable } from "./output.ts";
+import { type Shape, assign, shapeOf } from "./country.ts";
+import { USER_AGENT, type RegionEntry, extractName, filterExtract, mergeRegions, plan } from "./geofabrik.ts";
+import { type BoundarySource, boundarySources, emptyData, readOPL, toElements } from "./opl.ts";
+import { type CountryEntry, countriesText, countryFiles, hash, indexText, sortKeys } from "./output.ts";
 import { type Venue, buildVenues, parseRegion } from "./venues.ts";
 
 const ROOT = join(import.meta.dirname, "..");
-const RAW = join(ROOT, ".cache", "raw");
+const CACHE = join(ROOT, ".cache");
 const REGIONS = join(ROOT, "regions.json");
+const COUNTRY_DIR = /^[A-Z]{2}$/;
 
-interface RegionInfo {
-  code: string;
-  name: string;
-  adminLevel: number;
-}
-
+const summary: string[] = [];
 const log = (s: string) => console.log(s);
+const note = (s: string) => {
+  log(s);
+  summary.push(s);
+};
 const readJSON = (p: string) => JSON.parse(readFileSync(p, "utf8"));
+const readRegions = (): RegionEntry[] => readJSON(REGIONS);
 
-function writeIfChanged(path: string, text: string): boolean {
-  const full = join(ROOT, path);
+function writeIfChanged(full: string, text: string): boolean {
   if (existsSync(full) && readFileSync(full, "utf8") === text) return false;
   mkdirSync(dirname(full), { recursive: true });
   writeFileSync(full, text);
   return true;
 }
 
-/** Venues currently published, by country: what a failed or skipped region keeps. */
-function publishedVenues(): Map<string, Venue[]> {
-  const out = new Map<string, Venue[]>();
-  const dir = join(ROOT, "tiles");
-  if (!existsSync(dir)) return out;
-  for (const f of readdirSync(dir).filter((f) => f.endsWith(".json"))) {
-    for (const v of readJSON(join(dir, f)).venues as Venue[]) {
-      if (!out.has(v.country)) out.set(v.country, []);
-      out.get(v.country)!.push(v);
-    }
-  }
-  return out;
+function selectedCodes(arg: string | undefined): string[] {
+  const regions = readRegions();
+  const codes = arg ? arg.toUpperCase().split(",").map((s) => s.trim()).filter(Boolean) : regions.filter((r) => r.enabled).map((r) => r.code);
+  for (const c of codes) if (!regions.some((r) => r.code === c)) throw new Error(`unknown country ${c}`);
+  return [...new Set(codes)].sort();
 }
 
-async function countries(): Promise<void> {
-  const json = await overpass(COUNTRIES_QUERY, log);
-  const best = new Map<string, RegionInfo>();
-  for (const e of json.elements) {
-    const t = e.tags ?? {};
-    const code = t["ISO3166-1"];
-    const level = Number(t.admin_level ?? 99);
-    const prev = best.get(code);
-    if (!prev || level < prev.adminLevel) {
-      best.set(code, { code, name: t["name:en"] ?? t.name ?? code, adminLevel: level });
+/**
+ * Boundaries for the --from-cache check, from OSM API `relation/<id>/full.json`
+ * files in .cache/raw/boundaries/ (the generator itself never asks the API).
+ */
+function cachedBoundaries(dir: string): BoundarySource[] {
+  const data = emptyData();
+  for (const f of readdirSync(dir).filter((f) => f.endsWith(".json")).sort()) {
+    for (const e of readJSON(join(dir, f)).elements) {
+      if (e.type === "node") data.locations.set(e.id, [e.lat, e.lon]);
+      else if (e.type === "way") data.ways.set(e.id, { nodes: e.nodes, tags: e.tags ?? {} });
+      else if (e.type === "relation") data.relations.set(e.id, { members: e.members, tags: e.tags ?? {} });
     }
   }
-  const list = [...best.values()].sort((a, b) => (a.code < b.code ? -1 : 1));
-  writeFileSync(REGIONS, JSON.stringify(list.map(sortKeys), null, 1) + "\n");
-  log(`regions.json: ${list.length} countries`);
+  return boundarySources(data);
 }
 
-async function build(args: { region?: string; resume: boolean; "no-fetch": boolean }): Promise<void> {
-  const all: RegionInfo[] = readJSON(REGIONS);
-  const wanted = args.region ? new Set(args.region.toUpperCase().split(",")) : undefined;
-  const regions = all.filter((r) => !wanted || wanted.has(r.code));
-  if (wanted) for (const c of wanted) if (!all.some((r) => r.code === c)) throw new Error(`unknown region ${c}`);
-  mkdirSync(RAW, { recursive: true });
+async function build(args: { countries?: string; "from-cache": boolean; out?: string }): Promise<void> {
+  const codes = selectedCodes(args.countries);
+  const regions = readRegions();
+  const out = args.out ? resolve(args.out) : ROOT;
+  const today = new Date().toISOString().slice(0, 10);
+  note(`Countries: ${codes.join(", ")}${args["from-cache"] ? " (from the Overpass cache)" : ""}.`);
 
-  // A fresh run forgets what an earlier run fetched; --resume keeps it.
-  if (!args.resume && !args["no-fetch"]) for (const r of regions) rmSync(join(RAW, `${r.code}.json`), { force: true });
-
-  const failed: string[] = [];
-  let fetched = 0;
-  for (const [i, r] of regions.entries()) {
-    const file = join(RAW, `${r.code}.json`);
-    if (existsSync(file) || args["no-fetch"]) continue;
-    const started = Date.now();
-    try {
-      const json = await overpass(regionQuery(r.code), log);
-      writeFileSync(file, JSON.stringify(json));
-      fetched++;
-      log(`[${i + 1}/${regions.length}] ${r.code} ${json.elements.length} elements, ${((Date.now() - started) / 1000).toFixed(0)}s`);
-    } catch (error) {
-      failed.push(r.code);
-      log(`[${i + 1}/${regions.length}] ${r.code} FAILED, keeping its published venues: ${(error as Error).message}`);
-    }
-  }
-
-  // Venues: freshly fetched countries replace their published ones.
-  const byCountry = publishedVenues();
-  const report: string[] = [];
-  for (const r of regions) {
-    const file = join(RAW, `${r.code}.json`);
-    if (!existsSync(file)) continue;
-    const venues = buildVenues(parseRegion(readJSON(file)), r.code);
-    const before = byCountry.get(r.code)?.length ?? 0;
-    // An empty answer for a country that had venues is more likely a missing
-    // boundary area than every track deleted at once.
-    if (venues.length === 0 && before > 0) {
-      failed.push(r.code);
-      log(`${r.code}: empty answer, keeping ${before} published venues`);
-      continue;
-    }
-    byCountry.set(r.code, venues);
-    if (venues.length !== before) report.push(`${r.code} ${before} -> ${venues.length}`);
-  }
-
-  // A venue on a border, or in a territory that also has its own code, can
-  // come from two regions: the more specific boundary (higher admin_level) wins.
-  const level = new Map(all.map((r) => [r.code, r.adminLevel]));
-  const chosen = new Map<string, Venue>();
-  for (const code of [...byCountry.keys()].sort()) {
-    for (const v of byCountry.get(code)!) {
-      const prev = chosen.get(v.id);
-      if (!prev || (level.get(v.country) ?? 0) > (level.get(prev.country) ?? 0)) chosen.set(v.id, v);
-    }
-  }
-  const venues = [...chosen.values()];
-
-  const { files, index } = buildFiles(venues);
-  // The build date moves only when something else in the catalog did.
-  const indexPath = join(ROOT, "index.json");
-  const old = existsSync(indexPath) ? readJSON(indexPath) : undefined;
-  const { buildDate: oldDate, ...oldRest } = old ?? {};
-  const unchanged = old && stable(oldRest) === stable(index);
-  const buildDate = unchanged ? oldDate : new Date().toISOString().slice(0, 10);
-  files["index.json"] = indexText(index, buildDate);
-
-  let written = 0;
-  for (const [path, text] of Object.entries(files)) if (writeIfChanged(path, text)) written++;
-  for (const dir of ["tiles", "names"]) {
-    const full = join(ROOT, dir);
-    if (!existsSync(full)) continue;
-    for (const f of readdirSync(full)) {
-      if (!files[`${dir}/${f}`]) {
-        rmSync(join(full, f));
-        written++;
+  // 1. Elements and boundaries.
+  let elements: any[] = [];
+  let sources: BoundarySource[] = [];
+  /** Without boundaries the cache path trusts the country each answer was asked for. */
+  let fallback: Map<string, any[]> | undefined;
+  if (args["from-cache"]) {
+    const seen = new Set<string>();
+    fallback = new Map();
+    for (const code of codes) {
+      const file = join(CACHE, "raw", `${code}.json`);
+      if (!existsSync(file)) throw new Error(`no cached answer for ${code} in .cache/raw`);
+      const els = readJSON(file).elements;
+      fallback.set(code, els);
+      for (const e of els) {
+        const k = `${e.type}${e.id}`;
+        if (!seen.has(k)) seen.add(k), elements.push(e);
       }
     }
+    const bdir = join(CACHE, "raw", "boundaries");
+    if (existsSync(bdir)) {
+      sources = cachedBoundaries(bdir);
+      fallback = undefined;
+    } else note("No .cache/raw/boundaries/: each venue keeps the country its cached answer was asked for.");
+  } else {
+    const extracts = [...new Set(codes.flatMap((c) => regions.find((r) => r.code === c)!.extracts))].sort();
+    const osmDir = join(CACHE, "osm");
+    mkdirSync(osmDir, { recursive: true });
+    const data = emptyData();
+    for (const path of extracts) {
+      const base = join(osmDir, extractName(path));
+      log(`Extract ${path}`);
+      await filterExtract(path, base, log);
+      await readOPL(`${base}.opl`, data); // overlapping extracts merge by id
+    }
+    note(`OSM objects after filtering: ${data.locations.size} node locations, ${data.nodeTags.size} tagged nodes, ${data.ways.size} ways, ${data.relations.size} relations.`);
+    elements = toElements(data);
+    sources = boundarySources(data);
   }
 
-  const tiles = Object.values(index.tiles as Record<string, { bytes: number }>);
-  const largest = Math.max(0, ...tiles.map((t) => t.bytes));
-  const summary = [
-    `Regions: ${regions.length} selected, ${fetched} fetched, ${failed.length} failed${failed.length ? ` (${failed.join(", ")})` : ""}.`,
-    `Venues: ${venues.length} in ${tiles.length} tiles, largest tile ${(largest / 1024).toFixed(1)} KB. Files changed: ${written}.`,
-    ...(report.length ? [`Venue counts changed: ${report.join("; ")}.`] : []),
-  ];
-  summary.forEach((s) => log(s));
+  // 2. Venues, grouped across everything the extracts hold.
+  const region = parseRegion({ elements });
+  note(`Selected: ${region.ways.length} raceway ways, ${region.nodes.length} start/finish nodes, ${region.areas.length} named sport areas, ${region.circuits.length} circuit relations.`);
+  let byCountry: Map<string | null, Venue[]>;
+  if (fallback) {
+    byCountry = new Map(codes.map((c) => [c, buildVenues(parseRegion({ elements: fallback!.get(c)! }), c)]));
+  } else {
+    const shapes: Shape[] = sources.map(shapeOf);
+    for (const s of shapes) {
+      const src = sources.find((x) => x.code === s.code)!;
+      log(`Boundary ${s.code}: relation ${src.relation}, admin_level ${s.adminLevel}, ${src.segments.length} ways (${src.missingWays} missing), ${s.rings.length} rings, ${s.bridged} gaps bridged${s.bridged ? ` (longest ${(s.maxGapM / 1000).toFixed(1)} km)` : ""}.`);
+    }
+    const venues = buildVenues(region, "");
+    byCountry = assign(venues, shapes);
+    const parts = [...byCountry.entries()].map(([c, v]) => `${c ?? "none"} ${v.length}`).sort();
+    note(`Venues: ${venues.length} built; by boundary: ${parts.join(", ")}.`);
+    const none = byCountry.get(null) ?? [];
+    if (none.length) log(`  in no boundary: ${none.map((v) => `${v.id} (${v.center[0] / 1e6}, ${v.center[1] / 1e6})`).join(", ")}`);
+    for (const c of codes) if (!shapes.some((s) => s.code === c && s.rings.length > 0)) byCountry.delete(c), note(`${c}: no boundary in the data.`);
+  }
+
+  // 3. One folder per country; a failed country keeps its published folder.
+  const failed: string[] = [];
+  for (const code of codes) {
+    const venues = byCountry.get(code);
+    const publishedPath = join(ROOT, code, "index.json");
+    const previous = existsSync(publishedPath) ? readFileSync(publishedPath, "utf8") : undefined;
+    const before = previous ? (JSON.parse(previous).venues as number) : 0;
+    // No boundary, or an empty answer for a country that had venues: more
+    // likely broken data than every track deleted at once.
+    if (!venues || (venues.length === 0 && before > 0)) {
+      failed.push(code);
+      note(`${code}: FAILED (${venues ? "no venues" : "no boundary"}), keeping the published folder (${before} venues).`);
+      continue;
+    }
+    const { files, index } = countryFiles(code, venues);
+    files[`${code}/index.json`] = indexText(index, previous, today);
+    let changed = 0;
+    for (const [path, text] of Object.entries(files)) if (writeIfChanged(join(out, path), text)) changed++;
+    const tilesDir = join(out, code, "tiles");
+    for (const f of existsSync(tilesDir) ? readdirSync(tilesDir) : []) {
+      if (!files[`${code}/tiles/${f}`]) rmSync(join(tilesDir, f)), changed++;
+    }
+    const tiles = Object.values(index.tiles as Record<string, { bytes: number }>);
+    const largest = Math.max(0, ...tiles.map((t) => t.bytes));
+    note(`${code}: ${before} -> ${venues.length} venues in ${tiles.length} tiles, largest ${(largest / 1024).toFixed(1)} KB, ${changed} files changed.`);
+  }
+  if (out === ROOT) writeIndex();
   if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, summary.join("\n\n") + "\n");
-  // Only a run where every selected region failed is an error; partial
-  // failures keep last month's files for those regions and still publish.
-  if (regions.length > 0 && failed.length === regions.length && !args["no-fetch"]) process.exit(1);
+  if (failed.length) process.exit(1);
+}
+
+/** countries.json from every country folder present. */
+function writeIndex(): void {
+  const entries: CountryEntry[] = [];
+  for (const code of readdirSync(ROOT).filter((d) => COUNTRY_DIR.test(d)).sort()) {
+    const path = join(ROOT, code, "index.json");
+    if (!existsSync(path)) continue;
+    const text = readFileSync(path, "utf8");
+    const index = JSON.parse(text);
+    entries.push({ code, bbox: index.bbox, venues: index.venues, buildDate: index.buildDate, hash: hash(text) });
+  }
+  const changed = writeIfChanged(join(ROOT, "countries.json"), countriesText(entries));
+  log(`countries.json: ${entries.length} countries${changed ? "" : ", unchanged"}.`);
+}
+
+async function regionsCommand(): Promise<void> {
+  const res = await fetch("https://download.geofabrik.de/index-v1-nogeom.json", { headers: { "User-Agent": USER_AGENT } });
+  if (!res.ok) throw new Error(`Geofabrik index: HTTP ${res.status}`);
+  const previous: any[] = existsSync(REGIONS) ? readJSON(REGIONS) : [];
+  const names = new Map<string, string>(previous.map((r) => [r.code, r.name]));
+  const list = mergeRegions(previous, await res.json(), names);
+  writeFileSync(REGIONS, JSON.stringify(list.map(sortKeys), null, 1) + "\n");
+  log(`regions.json: ${list.length} countries, ${list.filter((r) => r.extracts.length).length} with an extract, ${list.filter((r) => r.enabled).length} enabled`);
 }
 
 const { positionals, values } = parseArgs({
   allowPositionals: true,
   options: {
-    region: { type: "string" },
-    resume: { type: "boolean", default: false },
-    "no-fetch": { type: "boolean", default: false },
+    countries: { type: "string" },
+    "from-cache": { type: "boolean", default: false },
+    out: { type: "string" },
   },
 });
 const command = positionals[0] ?? "build";
-if (command === "countries") await countries();
-else if (command === "build") await build(values);
+if (command === "build") await build(values);
+else if (command === "index") writeIndex();
+else if (command === "plan") console.log(JSON.stringify({ include: plan(readRegions(), selectedCodes(values.countries)) }));
+else if (command === "regions") await regionsCommand();
 else throw new Error(`unknown command ${command}`);
