@@ -64,6 +64,13 @@
    "46_13",
    "46_8",
    "46_9"
+  ],
+  "MT": [
+   "35_14",
+   "36_14"
+  ],
+  "SM": [
+   "43_12"
   ]
  },
  "formatVersion": 1,
@@ -72,19 +79,26 @@
  "names": [
   {
    "countries": [
-    "IT"
+    "IT",
+    "MT",
+    "SM"
    ],
-   "hash": "73f63885535a64f6",
+   "hash": "a800ac4d6e5951d8",
    "path": "names/0.json",
-   "venues": 310
+   "venues": 313
   }
  ],
  "tileDegrees": 1,
  "tiles": {
+  "35_14": {
+   "bytes": 4335,
+   "hash": "66a94251aadf53aa",
+   "venues": 3
+  },
   "36_14": {
-   "bytes": 3914,
-   "hash": "8afe1059af1440cb",
-   "venues": 5
+   "bytes": 4383,
+   "hash": "31de2a94befefcbc",
+   "venues": 6
   },
   "36_15": {
    "bytes": 1437,
@@ -272,9 +286,9 @@
    "venues": 21
   },
   "43_12": {
-   "bytes": 34162,
-   "hash": "033d3bcf4ec651e6",
-   "venues": 32
+   "bytes": 35971,
+   "hash": "69ffb835fa0ecd52",
+   "venues": 33
   },
   "43_13": {
    "bytes": 23167,
@@ -387,5 +401,5 @@
    "venues": 2
   }
  },
- "venues": 719
+ "venues": 724
 }
