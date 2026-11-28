@@ -1,0 +1,391 @@
+{
+ "attribution": "© OpenStreetMap contributors",
+ "buildDate": "2026-11-28",
+ "countries": {
+  "IT": [
+   "36_14",
+   "36_15",
+   "37_12",
+   "37_13",
+   "37_14",
+   "37_15",
+   "38_12",
+   "38_13",
+   "38_14",
+   "38_15",
+   "38_16",
+   "38_8",
+   "39_15",
+   "39_16",
+   "39_18",
+   "39_8",
+   "39_9",
+   "40_14",
+   "40_15",
+   "40_16",
+   "40_17",
+   "40_18",
+   "40_8",
+   "40_9",
+   "41_12",
+   "41_13",
+   "41_14",
+   "41_15",
+   "41_16",
+   "41_8",
+   "41_9",
+   "42_10",
+   "42_11",
+   "42_12",
+   "42_13",
+   "42_14",
+   "43_10",
+   "43_11",
+   "43_12",
+   "43_13",
+   "43_7",
+   "44_10",
+   "44_11",
+   "44_12",
+   "44_7",
+   "44_8",
+   "44_9",
+   "45_10",
+   "45_11",
+   "45_12",
+   "45_13",
+   "45_6",
+   "45_7",
+   "45_8",
+   "45_9",
+   "46_10",
+   "46_11",
+   "46_12",
+   "46_13",
+   "46_8",
+   "46_9"
+  ]
+ },
+ "formatVersion": 1,
+ "license": "ODbL-1.0",
+ "licenseUrl": "https://www.openstreetmap.org/copyright",
+ "names": [
+  {
+   "countries": [
+    "IT"
+   ],
+   "hash": "73f63885535a64f6",
+   "path": "names/0.json",
+   "venues": 310
+  }
+ ],
+ "tileDegrees": 1,
+ "tiles": {
+  "36_14": {
+   "bytes": 3914,
+   "hash": "8afe1059af1440cb",
+   "venues": 5
+  },
+  "36_15": {
+   "bytes": 1437,
+   "hash": "08d03432b9b7e6ab",
+   "venues": 2
+  },
+  "37_12": {
+   "bytes": 3868,
+   "hash": "a21f37db32caf797",
+   "venues": 4
+  },
+  "37_13": {
+   "bytes": 7130,
+   "hash": "d848c2fa07f792a9",
+   "venues": 10
+  },
+  "37_14": {
+   "bytes": 9647,
+   "hash": "d97c8ec4fbf24d68",
+   "venues": 12
+  },
+  "37_15": {
+   "bytes": 8810,
+   "hash": "15b54eb31c177725",
+   "venues": 10
+  },
+  "38_12": {
+   "bytes": 563,
+   "hash": "3e75c0b7413ff86d",
+   "venues": 1
+  },
+  "38_13": {
+   "bytes": 6653,
+   "hash": "ba1f356af7492610",
+   "venues": 8
+  },
+  "38_14": {
+   "bytes": 2860,
+   "hash": "2841e4929d4ca8e5",
+   "venues": 4
+  },
+  "38_15": {
+   "bytes": 3944,
+   "hash": "926d57b4fefa576f",
+   "venues": 7
+  },
+  "38_16": {
+   "bytes": 7192,
+   "hash": "a53d544b3b723f8e",
+   "venues": 11
+  },
+  "38_8": {
+   "bytes": 581,
+   "hash": "2535d5b230d41ea2",
+   "venues": 1
+  },
+  "39_15": {
+   "bytes": 883,
+   "hash": "580150d489fc85dd",
+   "venues": 1
+  },
+  "39_16": {
+   "bytes": 7900,
+   "hash": "d971e0cb683f6989",
+   "venues": 11
+  },
+  "39_18": {
+   "bytes": 4570,
+   "hash": "fe1209cca897ed6a",
+   "venues": 6
+  },
+  "39_8": {
+   "bytes": 10283,
+   "hash": "aebf5bbf681a72a8",
+   "venues": 12
+  },
+  "39_9": {
+   "bytes": 5654,
+   "hash": "be21be66ca99de76",
+   "venues": 8
+  },
+  "40_14": {
+   "bytes": 17474,
+   "hash": "cfc83b4a1240af44",
+   "venues": 15
+  },
+  "40_15": {
+   "bytes": 6987,
+   "hash": "4bb6ae7a3d30fa37",
+   "venues": 12
+  },
+  "40_16": {
+   "bytes": 11498,
+   "hash": "a99c5d708b423ecf",
+   "venues": 11
+  },
+  "40_17": {
+   "bytes": 21114,
+   "hash": "70a9183e42ffa88d",
+   "venues": 23
+  },
+  "40_18": {
+   "bytes": 10781,
+   "hash": "a4202e9a45651b11",
+   "venues": 14
+  },
+  "40_8": {
+   "bytes": 9061,
+   "hash": "dc506228dcd30a6f",
+   "venues": 11
+  },
+  "40_9": {
+   "bytes": 8013,
+   "hash": "e94ef31110b23f5f",
+   "venues": 10
+  },
+  "41_12": {
+   "bytes": 16935,
+   "hash": "e50c8975fb095565",
+   "venues": 17
+  },
+  "41_13": {
+   "bytes": 8483,
+   "hash": "6c37e80dae77453d",
+   "venues": 12
+  },
+  "41_14": {
+   "bytes": 12389,
+   "hash": "38fa5ad258c86cd1",
+   "venues": 15
+  },
+  "41_15": {
+   "bytes": 9777,
+   "hash": "6418582f9a45a0fd",
+   "venues": 12
+  },
+  "41_16": {
+   "bytes": 667,
+   "hash": "72bda9f9fd0ae9dc",
+   "venues": 1
+  },
+  "41_8": {
+   "bytes": 1562,
+   "hash": "ad0f32b641947318",
+   "venues": 2
+  },
+  "41_9": {
+   "bytes": 3446,
+   "hash": "2732ed4a0cc31211",
+   "venues": 4
+  },
+  "42_10": {
+   "bytes": 1609,
+   "hash": "1f210862118b00e2",
+   "venues": 2
+  },
+  "42_11": {
+   "bytes": 3004,
+   "hash": "e0ae8df91d5186b5",
+   "venues": 3
+  },
+  "42_12": {
+   "bytes": 17720,
+   "hash": "fc9317e0abda0773",
+   "venues": 13
+  },
+  "42_13": {
+   "bytes": 14909,
+   "hash": "12aab204baf1f74a",
+   "venues": 19
+  },
+  "42_14": {
+   "bytes": 12668,
+   "hash": "7371fcf0253a5772",
+   "venues": 14
+  },
+  "43_10": {
+   "bytes": 8919,
+   "hash": "603a1dcc114ce13e",
+   "venues": 10
+  },
+  "43_11": {
+   "bytes": 28467,
+   "hash": "1fca45e4bc2c59cb",
+   "venues": 21
+  },
+  "43_12": {
+   "bytes": 34162,
+   "hash": "033d3bcf4ec651e6",
+   "venues": 32
+  },
+  "43_13": {
+   "bytes": 23167,
+   "hash": "5df7e68b6524fe3e",
+   "venues": 26
+  },
+  "43_7": {
+   "bytes": 930,
+   "hash": "17543c28ff16595c",
+   "venues": 1
+  },
+  "44_10": {
+   "bytes": 39347,
+   "hash": "48daf004d76adb6c",
+   "venues": 41
+  },
+  "44_11": {
+   "bytes": 31272,
+   "hash": "3f07e06b653cd588",
+   "venues": 32
+  },
+  "44_12": {
+   "bytes": 10752,
+   "hash": "955a08deff103092",
+   "venues": 10
+  },
+  "44_7": {
+   "bytes": 12137,
+   "hash": "8a19dd28595b1ead",
+   "venues": 14
+  },
+  "44_8": {
+   "bytes": 11929,
+   "hash": "ce997f23b64bbafa",
+   "venues": 14
+  },
+  "44_9": {
+   "bytes": 5348,
+   "hash": "ea04ccee6fd4ddd7",
+   "venues": 7
+  },
+  "45_10": {
+   "bytes": 25685,
+   "hash": "3e13a833e6bf9d88",
+   "venues": 23
+  },
+  "45_11": {
+   "bytes": 25677,
+   "hash": "88a3dbd488ef8882",
+   "venues": 30
+  },
+  "45_12": {
+   "bytes": 20412,
+   "hash": "bb62d70b90380174",
+   "venues": 24
+  },
+  "45_13": {
+   "bytes": 14278,
+   "hash": "c7202437053bff22",
+   "venues": 9
+  },
+  "45_6": {
+   "bytes": 507,
+   "hash": "6b332c7248bb649d",
+   "venues": 1
+  },
+  "45_7": {
+   "bytes": 14755,
+   "hash": "bb3422468684d078",
+   "venues": 13
+  },
+  "45_8": {
+   "bytes": 60172,
+   "hash": "85849eca3da3c0b3",
+   "venues": 36
+  },
+  "45_9": {
+   "bytes": 41168,
+   "hash": "e5805a5e1ad3aebe",
+   "venues": 34
+  },
+  "46_10": {
+   "bytes": 3788,
+   "hash": "f7608aa0941c98b5",
+   "venues": 2
+  },
+  "46_11": {
+   "bytes": 5398,
+   "hash": "9302e46c1a3e76e1",
+   "venues": 5
+  },
+  "46_12": {
+   "bytes": 1983,
+   "hash": "9adc53d32cb69052",
+   "venues": 2
+  },
+  "46_13": {
+   "bytes": 4896,
+   "hash": "d4955847b99beae8",
+   "venues": 6
+  },
+  "46_8": {
+   "bytes": 537,
+   "hash": "678124b8f363af9d",
+   "venues": 1
+  },
+  "46_9": {
+   "bytes": 1433,
+   "hash": "41683c113081e9a3",
+   "venues": 2
+  }
+ },
+ "venues": 719
+}
